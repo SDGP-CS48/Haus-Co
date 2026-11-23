@@ -1,0 +1,334 @@
+/* ==========================================================================
+   Haus & Co — Base, Luxury Typography, Glass Surfaces & Cursor
+   ========================================================================== */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-size: 16px;
+  background-color: var(--bg-page);
+  color: var(--ink);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  overflow-x: clip;
+}
+
+body {
+  font-family: var(--font-sans);
+  font-size: var(--text-base);
+  line-height: 1.64;
+  color: var(--ink);
+  background-color: var(--bg-page);
+  overflow-x: clip;
+  caret-color: var(--gold-deep);
+}
+
+body.is-loading {
+  overflow: hidden;
+}
+
+::selection {
+  background-color: var(--bg-sand);
+  color: var(--ink);
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-page);
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(140, 106, 18, 0.32);
+  border-radius: 999px;
+  border: 2px solid var(--bg-page);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--gold-deep);
+}
+
+img,
+picture,
+svg,
+video,
+canvas {
+  display: block;
+  max-width: 100%;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+  background: none;
+  border: none;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+  text-underline-offset: 0.24em;
+}
+
+ul,
+ol {
+  list-style: none;
+}
+
+:focus-visible {
+  outline: 2px solid var(--gold-deep);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+.section--dark :focus-visible,
+.site-footer :focus-visible,
+.site-nav.is-over-dark :focus-visible,
+.hero-section :focus-visible {
+  outline-color: var(--logo-gold-mid);
+}
+
+.skip-link {
+  position: fixed;
+  top: -100px;
+  left: 1rem;
+  z-index: 10000;
+  background: var(--gold-deep);
+  color: var(--text-on-gold-deep);
+  padding: 0.7rem 1.25rem;
+  border-radius: var(--radius-pill);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  transition: top var(--dur-fast) var(--ease-out-power);
+}
+
+.skip-link:focus {
+  top: 1rem;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Luxury Editorial Serif Display Typography */
+h1,
+h2,
+.font-display {
+  font-family: var(--font-display);
+  font-weight: 500;
+  line-height: 1.08;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+h2 {
+  font-size: var(--text-3xl);
+  color: var(--ink);
+}
+
+/* Requested 8px breathing padding on key section topics */
+.topic-heading {
+  padding: 8px;
+}
+
+h2 em,
+h1 em {
+  font-style: italic;
+  font-weight: 400;
+  color: var(--gold-deep);
+}
+
+.section--dark h2 em {
+  color: var(--logo-gold-mid);
+}
+
+h3 {
+  font-family: var(--font-display);
+  font-weight: 500;
+  letter-spacing: -0.015em;
+}
+
+.section--dark h2,
+.section--dark h3 {
+  color: var(--text-on-dark);
+}
+
+p {
+  max-width: 64ch;
+}
+
+/* Ambient Diffused Gold Light Orbs behind Glass Panels */
+.glass-ambient {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.glass-orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(82px);
+  opacity: 0.42;
+  will-change: transform;
+}
+
+.glass-orb--sand {
+  width: 460px;
+  height: 460px;
+  background: radial-gradient(circle, rgba(243, 230, 190, 0.92) 0%, rgba(243, 230, 190, 0) 70%);
+}
+
+.glass-orb--honey {
+  width: 360px;
+  height: 360px;
+  background: radial-gradient(circle, rgba(199, 154, 43, 0.30) 0%, rgba(199, 154, 43, 0) 72%);
+}
+
+.glass-panel--dark {
+  background: var(--glass-dark-card);
+  backdrop-filter: blur(22px) saturate(140%);
+  -webkit-backdrop-filter: blur(22px) saturate(140%);
+  border: 1px solid var(--glass-dark-border);
+  box-shadow:
+    0 24px 60px -20px rgba(0, 0, 0, 0.55),
+    inset 0 1px 0 rgba(255, 252, 237, 0.14);
+}
+
+/* SplitText Reveal Wrappers (extra vertical slack prevents serif descender clipping) */
+.split-line-wrap {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: top;
+  padding-block: 0.12em;
+  margin-block: -0.12em;
+}
+
+.split-word {
+  display: inline-block;
+  will-change: transform, opacity;
+}
+
+/* Luxury Calm Gold Pill Buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  min-height: 46px;
+  padding: 0.7rem 1.65rem;
+  border-radius: var(--radius-pill);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  transition:
+    background-color var(--dur-fast) var(--ease-out-power),
+    color var(--dur-fast) var(--ease-out-power),
+    border-color var(--dur-fast) var(--ease-out-power),
+    transform var(--dur-med) var(--ease-out-expo),
+    box-shadow var(--dur-med) var(--ease-out-expo);
+}
+
+.btn--primary {
+  background-color: var(--gold-deep);
+  color: var(--text-on-gold-deep);
+  box-shadow: 0 12px 26px -12px rgba(140, 106, 18, 0.6);
+}
+
+.btn--primary:hover {
+  background-color: var(--gold-deep-hover);
+  box-shadow: 0 16px 32px -12px rgba(140, 106, 18, 0.72);
+}
+
+/* Ink text on Honey Gold (NEVER white on Honey Gold) */
+.btn--honey {
+  background-color: var(--gold-honey);
+  color: var(--text-on-gold-honey);
+  box-shadow: 0 10px 24px -12px rgba(199, 154, 43, 0.55);
+}
+
+.btn--honey:hover {
+  background-color: var(--gold-honey-hover);
+}
+
+.btn--glass-light {
+  background: var(--glass-bg-strong);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  color: var(--ink);
+  border: 1px solid var(--glass-border-strong);
+  box-shadow: var(--shadow-glass);
+}
+
+.btn--glass-light:hover {
+  background: var(--bg-sand);
+  border-color: var(--gold-deep);
+}
+
+.btn--glass-dark {
+  background: rgba(20, 17, 13, 0.28);
+  color: var(--text-on-dark);
+  border: 1px solid rgba(255, 252, 237, 0.34);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
+.btn--glass-dark:hover {
+  background: rgba(20, 17, 13, 0.58);
+  border-color: var(--logo-gold-mid);
+}
+
+.btn svg {
+  width: 15px;
+  height: 15px;
+  flex-shrink: 0;
+  transition: transform var(--dur-fast) var(--ease-out-power);
+}
+
+.btn:hover svg.icon-arrow {
+  transform: translateX(3px);
+}
+
+/* Container */
+.container {
+  position: relative;
+  z-index: 2;
+  width: min(100% - (var(--gutter) * 2), var(--container-max));
+  margin-inline: auto;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

@@ -1,0 +1,1592 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Haus & Co — From floor plan to finished home. An all-in-one residential construction platform for Sri Lanka connecting architectural vision, luxury interiors, and trusted local craftsmanship."
+    />
+    <meta name="theme-color" content="#FFFFFF" />
+    <title>Haus &amp; Co — From Floor Plan to Finished Home</title>
+
+    <!-- Preload splash luxury house & hero first frame for instant LCP -->
+    <link rel="preload" as="image" href="./images/exteriors/mansion-1.webp" type="image/webp" />
+    <link rel="preload" as="image" href="./media/hero-poster.webp" type="image/webp" />
+
+    <!-- Favicon (exact untouched original logo stacked gold layers) -->
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 88 72'%3E%3Cpath d='M44 35L81 51.5C83 52.4 83 54.6 81 55.5L46 70.8C44.7 71.4 43.3 71.4 42 70.8L7 55.5C5 54.6 5 52.4 7 51.5L44 35Z' fill='%23F8EDB5'/%3E%3Cpath d='M44 20L81 36.5C83 37.4 83 39.6 81 40.5L46 55.8C44.7 56.4 43.3 56.4 42 55.8L7 40.5C5 39.6 5 37.4 7 36.5L44 20Z' fill='%23F0D56A'/%3E%3Cpath d='M44 2L81 20.5C83 21.5 83 23.8 81 24.8L46 42.3C44.7 42.9 43.3 42.9 42 42.3L7 24.8C5 23.8 5 21.5 7 20.5L44 2Z' fill='%23C99A2E'/%3E%3C/svg%3E"
+    />
+
+    <!-- Luxury Architectural Fonts: Cormorant Garamond + Plus Jakarta Sans (Zero Monospace) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+
+  <body class="is-loading">
+    <a class="skip-link" href="#problem">Skip to main content</a>
+
+    <!-- ====================================================================
+         1. MODERN PURE-WHITE SPLASH SCREEN + TRANSLUCENT LUXURY HOUSE OVERLAY
+         ==================================================================== -->
+    <div class="preloader" id="preloader" role="status" aria-live="polite" aria-label="Loading Haus and Co">
+      <img
+        class="preloader__bg"
+        src="./images/exteriors/mansion-1.webp"
+        alt=""
+        aria-hidden="true"
+      />
+      <div class="preloader__veil" aria-hidden="true"></div>
+
+      <div class="preloader__inner">
+        <svg class="preloader__mark" viewBox="0 0 88 72" fill="none" aria-hidden="true">
+          <path d="M44 35L81 51.5C83 52.4 83 54.6 81 55.5L46 70.8C44.7 71.4 43.3 71.4 42 70.8L7 55.5C5 54.6 5 52.4 7 51.5L44 35Z" fill="#F8EDB5" />
+          <path d="M44 20L81 36.5C83 37.4 83 39.6 81 40.5L46 55.8C44.7 56.4 43.3 56.4 42 55.8L7 40.5C5 39.6 5 37.4 7 36.5L44 20Z" fill="#F0D56A" />
+          <path d="M44 2L81 20.5C83 21.5 83 23.8 81 24.8L46 42.3C44.7 42.9 43.3 42.9 42 42.3L7 24.8C5 23.8 5 21.5 7 20.5L44 2Z" fill="#C99A2E" />
+        </svg>
+        <p class="preloader__wordmark">Haus &amp; Co</p>
+        <p class="preloader__tagline">From floor plan to finished home.</p>
+        <div class="preloader__track" aria-hidden="true">
+          <div class="preloader__fill" id="preloaderFill"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ====================================================================
+         2. ULTRA-TRANSPARENT CRYSTAL GLASS TASKBAR
+         ==================================================================== -->
+    <header class="site-nav" id="siteNav">
+      <div class="site-nav__inner">
+        <a href="#top" class="brand-lockup" aria-label="Haus and Co — Back to top">
+          <svg class="brand-lockup__svg" viewBox="0 0 88 72" fill="none" aria-hidden="true">
+            <path d="M44 35L81 51.5C83 52.4 83 54.6 81 55.5L46 70.8C44.7 71.4 43.3 71.4 42 70.8L7 55.5C5 54.6 5 52.4 7 51.5L44 35Z" fill="#F8EDB5" />
+            <path d="M44 20L81 36.5C83 37.4 83 39.6 81 40.5L46 55.8C44.7 56.4 43.3 56.4 42 55.8L7 40.5C5 39.6 5 37.4 7 36.5L44 20Z" fill="#F0D56A" />
+            <path d="M44 2L81 20.5C83 21.5 83 23.8 81 24.8L46 42.3C44.7 42.9 43.3 42.9 42 42.3L7 24.8C5 23.8 5 21.5 7 20.5L44 2Z" fill="#C99A2E" />
+          </svg>
+          <span class="brand-lockup__text">Haus &amp; Co</span>
+        </a>
+
+        <nav aria-label="Primary navigation">
+          <ul class="site-nav__links">
+            <li><a class="site-nav__link" href="#problem">Overview</a></li>
+            <li><a class="site-nav__link" href="#exteriors">Residences</a></li>
+            <li><a class="site-nav__link" href="#journey">Journey</a></li>
+            <li><a class="site-nav__link" href="#interiors">Interiors</a></li>
+            <li><a class="site-nav__link" href="#portals">Portals</a></li>
+            <li><a class="site-nav__link" href="#team">Team</a></li>
+            <li><a class="site-nav__link" href="#early-access">Contact</a></li>
+          </ul>
+        </nav>
+
+        <button
+          type="button"
+          class="nav-toggle"
+          id="navToggle"
+          aria-label="Open navigation menu"
+          aria-expanded="false"
+          aria-controls="mobileDrawer"
+        >
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Mobile Drawer -->
+    <div class="mobile-drawer" id="mobileDrawer" aria-hidden="true">
+      <a class="mobile-drawer__link" href="#problem">Overview</a>
+      <a class="mobile-drawer__link" href="#exteriors">Residences</a>
+      <a class="mobile-drawer__link" href="#journey">Journey</a>
+      <a class="mobile-drawer__link" href="#interiors">Interiors</a>
+      <a class="mobile-drawer__link" href="#portals">Portals</a>
+      <a class="mobile-drawer__link" href="#team">Team</a>
+      <a class="mobile-drawer__link" href="#early-access">Contact</a>
+    </div>
+
+    <main id="top">
+      <!-- ==================================================================
+           SIGNATURE SCROLL-CONTROLLED VIDEO HERO
+           Pure floating backgroundless text, no Skip Intro button,
+           still-hold depth push & seamless 3D aperture merge onto #FFFFFF.
+           ================================================================== -->
+      <section class="hero-section" id="heroSection" aria-label="Interactive scroll-controlled construction hero">
+        <div class="hero-stage" id="heroStage">
+          <div class="hero-canvas-reveal" id="heroCanvasReveal" aria-hidden="true"></div>
+
+          <div class="hero-card" id="heroCard">
+            <div class="hero-media-inner" id="heroMediaInner">
+              <img
+                class="hero-poster"
+                id="heroPoster"
+                src="./media/hero-poster.webp"
+                alt="Aerial drone sequence transforming bare construction earth into a completed landmark residence"
+                width="1280"
+                height="720"
+                fetchpriority="high"
+              />
+
+              <video
+                class="hero-video"
+                id="heroVideo"
+                muted
+                playsinline
+                webkit-playsinline
+                preload="auto"
+                poster="./media/hero-poster.webp"
+                aria-hidden="true"
+              ></video>
+
+              <canvas class="hero-canvas" id="heroCanvas" width="720" height="406" aria-hidden="true"></canvas>
+            </div>
+
+            <div class="hero-scrim" aria-hidden="true"></div>
+
+            <!-- Pure Floating Backgroundless Captions -->
+            <div class="hero-captions" aria-hidden="true">
+              <div class="hero-caption" data-hero-caption="0">
+                <span class="hero-caption__kicker">The Land</span>
+                <p class="hero-caption__title">Your plot.</p>
+                <p class="hero-caption__sub">Measured in perches or square metres, shaped around sun and breeze.</p>
+              </div>
+              <div class="hero-caption" data-hero-caption="1">
+                <span class="hero-caption__kicker">The Architecture</span>
+                <p class="hero-caption__title">Your plan.</p>
+                <p class="hero-caption__sub">Refined residential layouts envisioned in luminous detail.</p>
+              </div>
+              <div class="hero-caption" data-hero-caption="2">
+                <span class="hero-caption__kicker">The Craft</span>
+                <p class="hero-caption__title">Your build.</p>
+                <p class="hero-caption__sub">Guided by transparent costing, audited quotes, and trusted teams.</p>
+              </div>
+              <div class="hero-caption" data-hero-caption="3">
+                <span class="hero-caption__kicker">The Sanctuary</span>
+                <p class="hero-caption__title">Your home.</p>
+                <p class="hero-caption__sub">Architecture and bespoke interiors aligned from the very first sketch.</p>
+              </div>
+            </div>
+
+            <!-- Pure Floating Backgroundless Finale Reveal -->
+            <div class="hero-finale" id="heroFinale">
+              <div class="hero-finale__brand-row">
+                <svg class="hero-finale__mark" viewBox="0 0 88 72" fill="none" aria-hidden="true">
+                  <path d="M44 35L81 51.5C83 52.4 83 54.6 81 55.5L46 70.8C44.7 71.4 43.3 71.4 42 70.8L7 55.5C5 54.6 5 52.4 7 51.5L44 35Z" fill="#F8EDB5" />
+                  <path d="M44 20L81 36.5C83 37.4 83 39.6 81 40.5L46 55.8C44.7 56.4 43.3 56.4 42 55.8L7 40.5C5 39.6 5 37.4 7 36.5L44 20Z" fill="#F0D56A" />
+                  <path d="M44 2L81 20.5C83 21.5 83 23.8 81 24.8L46 42.3C44.7 42.9 43.3 42.9 42 42.3L7 24.8C5 23.8 5 21.5 7 20.5L44 2Z" fill="#C99A2E" />
+                </svg>
+                <h1 class="hero-finale__wordmark" id="heroWordmark">Haus &amp; Co</h1>
+              </div>
+              <p class="hero-finale__tagline" id="heroTagline">
+                From floor plan to finished home. Sri Lanka's all-in-one residential platform connecting timeless architecture, transparent builds, and bespoke interiors.
+              </p>
+              <div class="hero-finale__actions" id="heroFinaleActions">
+                <a href="#early-access" class="btn btn--honey" data-magnetic>
+                  <span>Request early access</span>
+                  <svg class="icon-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                    <path d="M5 12h14M13 5l7 7-7 7" stroke-linecap="round" stroke-linejoin="round" />
+                  </svg>
+                </a>
+                <a href="#exteriors" class="btn btn--glass-dark" data-magnetic>Explore residences</a>
+              </div>
+            </div>
+
+            <!-- Whisper-Minimal Backgroundless Scroll Cue -->
+            <div class="hero-scroll-cue" id="heroScrollCue" aria-hidden="true">
+              <span class="hero-scroll-cue__label">Scroll</span>
+              <span class="hero-scroll-cue__line">
+                <span class="hero-scroll-cue__pulse"></span>
+              </span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================================================================
+           POST-HERO PURE WHITE GALLERY CANVAS (#FFFFFF)
+           ================================================================== -->
+      <div class="page-body" id="pageBody">
+        <!-- ================================================================
+             OVERVIEW SECTION (4 numbered problem cards removed cleanly)
+             ================================================================ -->
+        <section class="section" id="problem">
+          <div class="glass-ambient" aria-hidden="true">
+            <div class="glass-orb glass-orb--sand" style="top: -80px; right: 6%;"></div>
+            <div class="glass-orb glass-orb--honey" style="bottom: -100px; left: 4%;"></div>
+          </div>
+
+          <div class="container">
+            <div class="overview-split">
+              <div>
+                <h2 class="topic-heading" data-split-reveal>A homebuilding platform <em>shaped</em> around your plot</h2>
+              </div>
+
+              <div class="overview-copy">
+                <p>
+                  Building a home in Sri Lanka usually splits across disconnected draftsmen, informal contractor quotes, hardware slips, and late interior compromises. When plans, budgets, and site specs live apart, even small changes lead to weeks of delay and unexpected overruns.
+                </p>
+                <p>
+                  Haus &amp; Co brings every stage into one serene, connected platform — uniting your land boundaries, architectural vision, transparent costing, luxury interior planning, and trusted Sri Lankan craftsmanship.
+                </p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================================================================
+             FULL-VIEWPORT LOCKED LUXURY EXTERIORS GALLERY
+             ================================================================ -->
+        <section class="locked-gallery-section section--bordered" id="exteriors" aria-label="Modern luxury homes and buildings">
+          <div class="locked-gallery-pin" id="exteriorsPin">
+            <div class="glass-ambient" aria-hidden="true">
+              <div class="glass-orb glass-orb--sand" style="top: 8%; left: 10%;"></div>
+              <div class="glass-orb glass-orb--honey" style="bottom: 8%; right: 8%;"></div>
+            </div>
+
+            <div class="container">
+              <div class="ed-header">
+                <div class="ed-header__left">
+                  <h2 class="topic-heading" data-split-reveal>Modern homes built for <em>tropical</em> light</h2>
+                  <p class="ed-header__sub">
+                    From cliffside residences along the southern coast to sunlit glass pavilions in the central hills, turning architectural vision into enduring craft.
+                  </p>
+                </div>
+
+                <div class="ed-carousel-controls">
+                  <button type="button" class="ed-arrow-btn" id="exteriorsPrevBtn" aria-label="Previous residence">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                      <path d="M19 12H5M12 19l-7-7 7-7" stroke-linecap="round" stroke-linejoin="round" />
+                    </svg>
+                  </button>
+                  <button type="button" class="ed-arrow-btn" id="exteriorsNextBtn" aria-label="Next residence">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                      <path d="M5 12h14M12 5l7 7-7 7" stroke-linecap="round" stroke-linejoin="round" />
+                    </svg>
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <div class="gallery-viewport">
+              <div class="gallery-track" id="exteriorsTrack">
+                <article class="showcase-slide" data-ext-slide="0" data-cursor="Explore">
+                  <img class="showcase-slide__img" src="./images/exteriors/mansion-1.webp" alt="Colorful sunset tropical modernist luxury mansion with cantilevered roofs and turquoise infinity pool" width="1440" height="810" decoding="async" />
+                  <div class="showcase-slide__vignette" aria-hidden="true"></div>
+                  <div class="showcase-slide__glass">
+                    <div>
+                      <span class="showcase-slide__loc">Southern Coast · Tropical Modernism</span>
+                      <h3 class="showcase-slide__title">Bougainvillea Cliffside Pavilion</h3>
+                    </div>
+                    <p class="showcase-slide__meta">Cantilevered roofs, deep shaded timber verandahs, and a horizon infinity pool oriented for coastal sunset light.</p>
+                  </div>
+                </article>
+
+                <article class="showcase-slide" data-ext-slide="1" data-cursor="Explore">
+                  <img class="showcase-slide__img" src="./images/exteriors/mansion-2.webp" alt="Contemporary coastal glass and teak luxury residence overlooking azure Indian Ocean waters" width="1440" height="810" loading="lazy" decoding="async" />
+                  <div class="showcase-slide__vignette" aria-hidden="true"></div>
+                  <div class="showcase-slide__glass">
+                    <div>
+                      <span class="showcase-slide__loc">Galle Shoreline · Coastal Sanctuary</span>
+                      <h3 class="showcase-slide__title">Azure Teak &amp; Limestone Villa</h3>
+                    </div>
+                    <p class="showcase-slide__meta">Panoramic marine glazing, honed limestone terraces, and warm coastal joinery shaped for sea breeze longevity.</p>
+                  </div>
+                </article>
+
+                <article class="showcase-slide" data-ext-slide="2" data-cursor="Explore">
+                  <img class="showcase-slide__img" src="./images/exteriors/mansion-3.webp" alt="Iconic modern sculptural twilight luxury residence with curved honey-gold balconies and sky gardens" width="1440" height="810" loading="lazy" decoding="async" />
+                  <div class="showcase-slide__vignette" aria-hidden="true"></div>
+                  <div class="showcase-slide__glass">
+                    <div>
+                      <span class="showcase-slide__loc">Colombo Waterfront · Landmark Living</span>
+                      <h3 class="showcase-slide__title">Sculptural Sky-Garden Residence</h3>
+                    </div>
+                    <p class="showcase-slide__meta">Curved terracotta and warm-gold balconies framing lush sky terraces above serene reflective courtyards.</p>
+                  </div>
+                </article>
+
+                <article class="showcase-slide" data-ext-slide="3" data-cursor="Explore">
+                  <img class="showcase-slide__img" src="./images/exteriors/mansion-4.webp" alt="Hill-country modernist luxury mansion nestled in misty emerald tea hills at dusk" width="1440" height="810" loading="lazy" decoding="async" />
+                  <div class="showcase-slide__vignette" aria-hidden="true"></div>
+                  <div class="showcase-slide__glass">
+                    <div>
+                      <span class="showcase-slide__loc">Kandy Highlands · Estate Retreat</span>
+                      <h3 class="showcase-slide__title">Emerald Ridge Glass Pavilion</h3>
+                    </div>
+                    <p class="showcase-slide__meta">Floating glass volumes, warm timber soffits, and sculpted stone terraces nestled amidst highland mist.</p>
+                  </div>
+                </article>
+              </div>
+            </div>
+
+            <div class="container">
+              <div class="gallery-dots" id="exteriorsDots" role="tablist" aria-label="Select luxury residence">
+                <button type="button" class="gallery-dot is-active" data-ext-dot="0" aria-label="Bougainvillea Cliffside Pavilion"></button>
+                <button type="button" class="gallery-dot" data-ext-dot="1" aria-label="Azure Teak and Limestone Villa"></button>
+                <button type="button" class="gallery-dot" data-ext-dot="2" aria-label="Sculptural Sky-Garden Residence"></button>
+                <button type="button" class="gallery-dot" data-ext-dot="3" aria-label="Emerald Ridge Glass Pavilion"></button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================================================================
+             SIX STAGES IN MOTION — Concise, Modern Glass Monoliths + 3D GSAP Wave
+             ================================================================ -->
+        <section class="journey-section section--bordered" id="journey" aria-label="Six stages in motion">
+          <div class="journey-pin" id="journeyPin">
+            <div class="glass-ambient" aria-hidden="true">
+              <div class="glass-orb glass-orb--honey" style="top: 14%; right: 6%;"></div>
+              <div class="glass-orb glass-orb--sand" style="bottom: 10%; left: 10%;"></div>
+            </div>
+
+            <div class="container">
+              <div class="ed-header">
+                <div class="ed-header__left">
+                  <h2 class="topic-heading" data-split-reveal>Six stages in <em>motion</em></h2>
+                  <p class="ed-header__sub">
+                    One effortless flow from bare land to keys in hand.
+                  </p>
+                </div>
+
+                <div class="ed-carousel-controls">
+                  <button type="button" class="ed-arrow-btn" id="journeyPrevBtn" aria-label="Previous stage">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                      <path d="M19 12H5M12 19l-7-7 7-7" stroke-linecap="round" stroke-linejoin="round" />
+                    </svg>
+                  </button>
+                  <button type="button" class="ed-arrow-btn" id="journeyNextBtn" aria-label="Next stage">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                      <path d="M5 12h14M12 5l7 7-7 7" stroke-linecap="round" stroke-linejoin="round" />
+                    </svg>
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <div class="journey-ribbon-wrap">
+              <!-- Animated Golden Story Ribbon drawn progressively across viewport on scroll -->
+              <svg class="journey-ribbon-svg" viewBox="0 0 1440 120" fill="none" preserveAspectRatio="none" aria-hidden="true">
+                <path
+                  d="M0 64 C 240 12, 480 112, 720 58 C 960 6, 1200 108, 1440 54"
+                  stroke="rgba(199, 154, 43, 0.16)"
+                  stroke-width="2"
+                />
+                <path
+                  id="journeyRibbonPath"
+                  d="M0 64 C 240 12, 480 112, 720 58 C 960 6, 1200 108, 1440 54"
+                  stroke="#C79A2B"
+                  stroke-width="2.5"
+                  stroke-linecap="round"
+                />
+              </svg>
+
+              <ol class="journey-track" id="journeyTrack">
+                <li class="stage-monolith is-active" data-journey-step="0">
+                  <div class="stage-monolith__icon" aria-hidden="true">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75">
+                      <polygon points="3 7 12 3 21 7 18 20 6 20" stroke-linejoin="round" />
+                    </svg>
+                  </div>
+                  <div>
+                    <p class="stage-monolith__eyebrow">Land</p>
+                    <h3 class="stage-monolith__title">Map Your Plot</h3>
+                    <p class="stage-monolith__line">Trace survey boundaries in perches or square metres with local setbacks locked in.</p>
+                  </div>
+                </li>
+
+                <li class="stage-monolith" data-journey-step="1">
+                  <div class="stage-monolith__icon" aria-hidden="true">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75">
+                      <rect x="3" y="4" width="18" height="16" rx="2" />
+                      <path d="M12 4v16M3 12h9" />
+                    </svg>
+                  </div>
+                  <div>
+                    <p class="stage-monolith__eyebrow">Architecture</p>
+                    <h3 class="stage-monolith__title">Shape The Plan</h3>
+                    <p class="stage-monolith__line">Explore bespoke floor plan variants refined through natural conversation and 3D volume.</p>
+                  </div>
+                </li>
+
+                <li class="stage-monolith" data-journey-step="2">
+                  <div class="stage-monolith__icon" aria-hidden="true">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75">
+                      <path d="M4 19h16M6 15V9M12 15V5M18 15v-4" stroke-linecap="round" />
+                    </svg>
+                  </div>
+                  <div>
+                    <p class="stage-monolith__eyebrow">Clarity</p>
+                    <h3 class="stage-monolith__title">Preview The Budget</h3>
+                    <p class="stage-monolith__line">Understand realistic Sri Lankan build ranges across structure and finishes before breaking ground.</p>
+                  </div>
+                </li>
+
+                <li class="stage-monolith" data-journey-step="3">
+                  <div class="stage-monolith__icon" aria-hidden="true">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75">
+                      <path d="M9 12l2 2 4-4" stroke-linecap="round" stroke-linejoin="round" />
+                      <path d="M12 3l8 4v6c0 5-3.5 7.5-8 9-4.5-1.5-8-4-8-9V7l8-4z" stroke-linejoin="round" />
+                    </svg>
+                  </div>
+                  <div>
+                    <p class="stage-monolith__eyebrow">Assurance</p>
+                    <h3 class="stage-monolith__title">Verify Every Quote</h3>
+                    <p class="stage-monolith__line">Spot missing work items and unfair contractor rates well before signing on site.</p>
+                  </div>
+                </li>
+
+                <li class="stage-monolith" data-journey-step="4">
+                  <div class="stage-monolith__icon" aria-hidden="true">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75">
+                      <path d="M4 14v5h16v-5M6 14V9a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v5" stroke-linejoin="round" />
+                    </svg>
+                  </div>
+                  <div>
+                    <p class="stage-monolith__eyebrow">Living</p>
+                    <h3 class="stage-monolith__title">Curate Interiors</h3>
+                    <p class="stage-monolith__line">Compose furniture, lighting, and room scale in harmony long before handover day.</p>
+                  </div>
+                </li>
+
+                <li class="stage-monolith" data-journey-step="5">
+                  <div class="stage-monolith__icon" aria-hidden="true">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75">
+                      <path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1v-9.5z" stroke-linejoin="round" />
+                    </svg>
+                  </div>
+                  <div>
+                    <p class="stage-monolith__eyebrow">Handover</p>
+                    <h3 class="stage-monolith__title">Build With Trust</h3>
+                    <p class="stage-monolith__line">Connect directly with vetted Sri Lankan engineers, contractors, showrooms, and artisans.</p>
+                  </div>
+                </li>
+              </ol>
+            </div>
+
+            <div class="container">
+              <div class="stage-pills" role="tablist" aria-label="Select build stage">
+                <button type="button" class="stage-pill is-active" data-story-jump="0">Plot</button>
+                <button type="button" class="stage-pill" data-story-jump="1">Plan</button>
+                <button type="button" class="stage-pill" data-story-jump="2">Budget</button>
+                <button type="button" class="stage-pill" data-story-jump="3">Audit</button>
+                <button type="button" class="stage-pill" data-story-jump="4">Interiors</button>
+                <button type="button" class="stage-pill" data-story-jump="5">Handover</button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================================================================
+             FULL-VIEWPORT LOCKED LUXURY INTERIORS GALLERY
+             ("Contractor quotes, audited line by line" removed per request)
+             ================================================================ -->
+        <section class="locked-gallery-section section--bordered" id="interiors" aria-label="Luxury house interiors">
+          <div class="locked-gallery-pin" id="interiorsPin">
+            <div class="glass-ambient" aria-hidden="true">
+              <div class="glass-orb glass-orb--sand" style="top: 10%; right: 12%;"></div>
+              <div class="glass-orb glass-orb--honey" style="bottom: 10%; left: 6%;"></div>
+            </div>
+
+            <div class="container">
+              <div class="ed-header">
+                <div class="ed-header__left">
+                  <h2 class="topic-heading" data-split-reveal>Designed from the <em>room scale</em> in</h2>
+                  <p class="ed-header__sub">
+                    Every living pavilion, dining hall, and bedroom suite is proportioned for natural light, effortless movement, and warm local craft — ensuring luxury interiors feel as serene in person as envisioned.
+                  </p>
+                </div>
+
+                <div class="ed-carousel-controls">
+                  <button type="button" class="ed-arrow-btn" id="interiorsPrevBtn" aria-label="Previous interior">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                      <path d="M19 12H5M12 19l-7-7 7-7" stroke-linecap="round" stroke-linejoin="round" />
+                    </svg>
+                  </button>
+                  <button type="button" class="ed-arrow-btn" id="interiorsNextBtn" aria-label="Next interior">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                      <path d="M5 12h14M12 5l7 7-7 7" stroke-linecap="round" stroke-linejoin="round" />
+                    </svg>
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <div class="gallery-viewport">
+              <div class="gallery-track" id="interiorsTrack">
+                <article class="showcase-slide" data-int-slide="0" data-cursor="Interior">
+                  <img class="showcase-slide__img" src="./images/interiors/interior-1.webp" alt="Double-height luxury tropical living pavilion with teak slat ceiling, travertine floors, and courtyard pool" width="1440" height="810" decoding="async" />
+                  <div class="showcase-slide__vignette" aria-hidden="true"></div>
+                  <div class="showcase-slide__glass">
+                    <div>
+                      <span class="showcase-slide__loc">Living Pavilion</span>
+                      <h3 class="showcase-slide__title">Double-Height Teak &amp; Travertine Lounge</h3>
+                    </div>
+                    <p class="showcase-slide__meta">Retractable full-height glazing opening directly onto a sunlit courtyard pool with brushed brass globe pendants.</p>
+                  </div>
+                </article>
+
+                <article class="showcase-slide" data-int-slide="1" data-cursor="Interior">
+                  <img class="showcase-slide__img" src="./images/interiors/interior-2.webp" alt="Ultra-luxury architectural marble kitchen island and solid teak dining room overlooking tropical garden" width="1440" height="810" loading="lazy" decoding="async" />
+                  <div class="showcase-slide__vignette" aria-hidden="true"></div>
+                  <div class="showcase-slide__glass">
+                    <div>
+                      <span class="showcase-slide__loc">Kitchen &amp; Dining</span>
+                      <h3 class="showcase-slide__title">Monolithic Marble &amp; Fluted Oak Sanctuary</h3>
+                    </div>
+                    <p class="showcase-slide__meta">Veined natural stone island paired with warm antique gold hardware and a panoramic garden dining gallery.</p>
+                  </div>
+                </article>
+
+                <article class="showcase-slide" data-int-slide="2" data-cursor="Interior">
+                  <img class="showcase-slide__img" src="./images/interiors/interior-3.webp" alt="Serene luxury master bedroom suite with bespoke teak canopy bed and golden sunset ocean balcony" width="1440" height="810" loading="lazy" decoding="async" />
+                  <div class="showcase-slide__vignette" aria-hidden="true"></div>
+                  <div class="showcase-slide__glass">
+                    <div>
+                      <span class="showcase-slide__loc">Master Suite</span>
+                      <h3 class="showcase-slide__title">Sunset Canopy Retreat</h3>
+                    </div>
+                    <p class="showcase-slide__meta">Bespoke teak platform craftsmanship, sheer sunset drapery, and woven cane balcony seating overlooking calm waters.</p>
+                  </div>
+                </article>
+
+                <article class="showcase-slide" data-int-slide="3" data-cursor="Interior">
+                  <img class="showcase-slide__img" src="./images/interiors/interior-4.webp" alt="Luxury indoor-outdoor verandah lounge with floating travertine staircase and warm evening lighting" width="1440" height="810" loading="lazy" decoding="async" />
+                  <div class="showcase-slide__vignette" aria-hidden="true"></div>
+                  <div class="showcase-slide__glass">
+                    <div>
+                      <span class="showcase-slide__loc">Verandah &amp; Atrium</span>
+                      <h3 class="showcase-slide__title">Floating Travertine Gallery</h3>
+                    </div>
+                    <p class="showcase-slide__meta">Sculptural floating stone treads, warm linear amber handrails, and double-height indoor botanical courts.</p>
+                  </div>
+                </article>
+              </div>
+            </div>
+
+            <div class="container">
+              <div class="interior-thumbs" id="interiorsThumbs" role="tablist" aria-label="Select luxury interior room">
+                <button type="button" class="interior-thumb is-active" data-int-dot="0">
+                  <img src="./images/interiors/interior-1.webp" alt="" loading="lazy" />
+                  <span>Living Pavilion</span>
+                </button>
+                <button type="button" class="interior-thumb" data-int-dot="1">
+                  <img src="./images/interiors/interior-2.webp" alt="" loading="lazy" />
+                  <span>Marble Dining</span>
+                </button>
+                <button type="button" class="interior-thumb" data-int-dot="2">
+                  <img src="./images/interiors/interior-3.webp" alt="" loading="lazy" />
+                  <span>Master Suite</span>
+                </button>
+                <button type="button" class="interior-thumb" data-int-dot="3">
+                  <img src="./images/interiors/interior-4.webp" alt="" loading="lazy" />
+                  <span>Verandah Atrium</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================================================================
+             BUILT FOR EVERY PARTY ON SITE — THREE PORTALS
+             ================================================================ -->
+        <section class="section section--bordered" id="portals">
+          <div class="glass-ambient" aria-hidden="true">
+            <div class="glass-orb glass-orb--sand" style="top: 15%; left: 6%;"></div>
+            <div class="glass-orb glass-orb--honey" style="bottom: 10%; right: 10%;"></div>
+          </div>
+
+          <div class="container">
+            <div class="ed-header">
+              <div class="ed-header__left">
+                <h2 class="topic-heading" data-split-reveal>Built for every <em>party</em> on site</h2>
+                <p class="ed-header__sub">
+                  Homeowners, engineers, contractors, hardware showrooms, and skilled trades work from one connected project space — keeping drawings, quotes, and schedules aligned.
+                </p>
+              </div>
+            </div>
+
+            <div class="portals-grid">
+              <article class="portal-card portal-card--featured" data-tilt-card data-cursor="Builder">
+                <div>
+                  <span class="portal-card__role">For Families &amp; Landowners</span>
+                  <h3 class="portal-card__title">Home Builder</h3>
+                  <p class="portal-card__desc">
+                    Turn your Sri Lankan plot into a finished residence with clear floor plan variants, realistic budgets, audited contractor quotes, and curated interiors.
+                  </p>
+                </div>
+                <a href="#early-access" class="portal-card__action" data-select-role="Home Builder">
+                  <span>Join as Home Builder</span>
+                  <span aria-hidden="true">→</span>
+                </a>
+              </article>
+
+              <article class="portal-card" data-tilt-card data-cursor="Pros">
+                <div>
+                  <span class="portal-card__role">For Chartered Professionals</span>
+                  <h3 class="portal-card__title">Contractors &amp; Engineers</h3>
+                  <p class="portal-card__desc">
+                    Receive structured residential briefs with verified plot dimensions, submit transparent itemised BOQs, and book site consultations directly.
+                  </p>
+                </div>
+                <a href="#early-access" class="portal-card__action" data-select-role="Contractor or Engineer">
+                  <span>Partner as Contractor / Engineer</span>
+                  <span aria-hidden="true">→</span>
+                </a>
+              </article>
+
+              <article class="portal-card" data-tilt-card data-cursor="Shops">
+                <div>
+                  <span class="portal-card__role">For Showrooms &amp; Artisans</span>
+                  <h3 class="portal-card__title">Shops &amp; Skilled Workers</h3>
+                  <p class="portal-card__desc">
+                    Showcase hardware stock, bespoke Teak and Jak furniture, tilers, electricians, and master carpenters directly to active Sri Lankan builds.
+                  </p>
+                </div>
+                <a href="#early-access" class="portal-card__action" data-select-role="Shop or Skilled Worker">
+                  <span>List Your Shop or Trade</span>
+                  <span aria-hidden="true">→</span>
+                </a>
+              </article>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================================================================
+             FREE VS PREMIUM
+             ================================================================ -->
+        <section class="section section--bordered" id="plans">
+          <div class="glass-ambient" aria-hidden="true">
+            <div class="glass-orb glass-orb--sand" style="top: 5%; right: 8%;"></div>
+          </div>
+
+          <div class="container">
+            <div class="ed-header">
+              <div class="ed-header__left">
+                <h2 class="topic-heading" data-split-reveal>Free to plan. <em>Premium</em> to build.</h2>
+                <p class="ed-header__sub">
+                  Core planning, rough cost guidance, and interior placement are open to every homeowner. Premium unlocks 3D views, price comparison, and direct professional bookings.
+                </p>
+              </div>
+            </div>
+
+            <div class="plans-grid">
+              <article class="plan-card plan-card--free reveal-mask">
+                <div>
+                  <div class="plan-card__top">
+                    <h3 class="plan-card__tier">Free</h3>
+                    <span class="plan-pill plan-pill--sand">Open Access</span>
+                  </div>
+                  <p class="plan-card__summary">Essential spatial planning and early cost clarity for any Sri Lankan residential plot.</p>
+                  <ul class="plan-features">
+                    <li>
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M5 13l4 4L19 7" stroke-linecap="round" stroke-linejoin="round" /></svg>
+                      <span><strong>2D floor plans</strong> — perches/m² plot drawer, AI chat, and two layout variants</span>
+                    </li>
+                    <li>
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M5 13l4 4L19 7" stroke-linecap="round" stroke-linejoin="round" /></svg>
+                      <span><strong>Rough cost estimate</strong> — stage-wise overview and core material checklist</span>
+                    </li>
+                    <li>
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M5 13l4 4L19 7" stroke-linecap="round" stroke-linejoin="round" /></svg>
+                      <span><strong>Furniture placement</strong> — to-scale room clearance checks before buying</span>
+                    </li>
+                  </ul>
+                </div>
+                <a href="#early-access" class="btn btn--glass-light" data-magnetic style="align-self: flex-start;">Start with Free</a>
+              </article>
+
+              <article class="plan-card plan-card--premium reveal-mask">
+                <div>
+                  <div class="plan-card__top">
+                    <h3 class="plan-card__tier">Premium</h3>
+                    <span class="plan-pill plan-pill--honey">Full Build Suite</span>
+                  </div>
+                  <p class="plan-card__summary">Designed for active home projects comparing contractor quotes and hiring trusted local execution teams.</p>
+                  <ul class="plan-features">
+                    <li>
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M5 13l4 4L19 7" stroke-linecap="round" stroke-linejoin="round" /></svg>
+                      <span><strong>3D architectural view</strong> — inspect extruded massing, daylight, and luxury interior proportions</span>
+                    </li>
+                    <li>
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M5 13l4 4L19 7" stroke-linecap="round" stroke-linejoin="round" /></svg>
+                      <span><strong>Price comparison &amp; BOQ audit</strong> — automated missing-item, high-rate, and low-rate flags</span>
+                    </li>
+                    <li>
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M5 13l4 4L19 7" stroke-linecap="round" stroke-linejoin="round" /></svg>
+                      <span><strong>Direct bookings &amp; contact</strong> — unlock verified contractors, engineers, shops, and trades</span>
+                    </li>
+                  </ul>
+                </div>
+                <a href="#early-access" class="btn btn--primary" data-magnetic style="align-self: flex-start;">
+                  <span>Reserve Premium access</span>
+                  <svg class="icon-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                    <path d="M5 12h14M13 5l7 7-7 7" stroke-linecap="round" stroke-linejoin="round" />
+                  </svg>
+                </a>
+              </article>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================================================================
+             TEAM GALLERY
+             ================================================================ -->
+        <section class="section section--bordered" id="team">
+          <div class="glass-ambient" aria-hidden="true">
+            <div class="glass-orb glass-orb--sand" style="bottom: 0; left: 18%;"></div>
+          </div>
+
+          <div class="container">
+            <div class="ed-header">
+              <div class="ed-header__left">
+                <h2 class="topic-heading" data-split-reveal>Built by the <em>Haus &amp; Co</em> team</h2>
+                <p class="ed-header__sub">
+                  Product management, systems architecture, requirements analysis, business strategy, and UX ethics led from Sri Lanka.
+                </p>
+              </div>
+            </div>
+
+            <div class="team-grid">
+              <article class="team-card">
+                <div class="team-card__media reveal-mask">
+                  <img src="./images/team/image1.png" alt="Thenuja, Agile Project Manager at Haus and Co" width="640" height="800" loading="lazy" decoding="async" />
+                </div>
+                <div class="team-card__meta">
+                  <h3 class="team-card__name">Thenuja</h3>
+                  <p class="team-card__role">Agile Project Manager</p>
+                </div>
+              </article>
+
+              <article class="team-card">
+                <div class="team-card__media reveal-mask">
+                  <img src="./images/team/image2.png" alt="Kaveesha, UX/UI and Ethics Specialist at Haus and Co" width="640" height="800" loading="lazy" decoding="async" />
+                </div>
+                <div class="team-card__meta">
+                  <h3 class="team-card__name">Kaveesha</h3>
+                  <p class="team-card__role">UX/UI &amp; Ethics Specialist</p>
+                </div>
+              </article>
+
+              <article class="team-card">
+                <div class="team-card__media reveal-mask">
+                  <img src="./images/team/image3.png" alt="Thenuk, Requirements Analyst at Haus and Co" width="640" height="800" loading="lazy" decoding="async" />
+                </div>
+                <div class="team-card__meta">
+                  <h3 class="team-card__name">Thenuk</h3>
+                  <p class="team-card__role">Requirements Analyst</p>
+                </div>
+              </article>
+
+              <article class="team-card">
+                <div class="team-card__media reveal-mask">
+                  <img src="./images/team/image4.png" alt="Dinel, System Architect at Haus and Co" width="640" height="800" loading="lazy" decoding="async" />
+                </div>
+                <div class="team-card__meta">
+                  <h3 class="team-card__name">Dinel</h3>
+                  <p class="team-card__role">System Architect</p>
+                </div>
+              </article>
+
+              <article class="team-card">
+                <div class="team-card__media reveal-mask">
+                  <img src="./images/team/image5.png" alt="Manishka, Project and Business Analyst at Haus and Co" width="640" height="800" loading="lazy" decoding="async" />
+                </div>
+                <div class="team-card__meta">
+                  <h3 class="team-card__name">Manishka</h3>
+                  <p class="team-card__role">Project &amp; Business Analyst</p>
+                </div>
+              </article>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================================================================
+             TWILIGHT GLASSMORPHISM WEB3FORMS CTA
+             ================================================================ -->
+        <section class="section section--dark cta-section" id="early-access">
+          <img class="cta-bg-image" src="./media/hero-end-poster.webp" alt="" loading="lazy" decoding="async" aria-hidden="true" />
+          <div class="cta-bg-scrim" aria-hidden="true"></div>
+
+          <div class="container">
+            <div class="cta-grid">
+              <div>
+                <h2 data-split-reveal>Begin your build with <em>Haus &amp; Co</em></h2>
+                <p class="cta-copy__lead">
+                  Register your interest for Sri Lanka early access, contractor onboarding, or local hardware and luxury furniture showroom partnerships.
+                </p>
+
+                <div class="cta-contact-pills">
+                  <div class="cta-pill-row">
+                    <a class="cta-info-pill" href="mailto:hausandco.hq@gmail.com">hausandco.hq@gmail.com</a>
+                    <button type="button" class="cta-info-pill" id="copyEmailBtn" data-email="hausandco.hq@gmail.com">
+                      Copy email
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Dark Glassmorphism Web3Forms Card -->
+              <div class="cta-form-card glass-panel--dark">
+                <div class="form-error-summary" id="formErrorSummary" role="alert" tabindex="-1" hidden>
+                  <p class="form-error-summary__title">Please review the highlighted fields:</p>
+                  <ul class="form-error-summary__list" id="formErrorSummaryList"></ul>
+                </div>
+
+                <form class="contact-form" id="contactForm" novalidate>
+                  <input type="hidden" name="subject" value="New Early Access Inquiry — Haus & Co" />
+                  <input type="hidden" name="from_name" value="Haus & Co Launch Site" />
+
+                  <input type="checkbox" name="botcheck" class="hp-field" tabindex="-1" autocomplete="off" aria-hidden="true" />
+
+                  <div class="form-row">
+                    <div class="field" data-field="name">
+                      <label class="field__label" for="contactName">Full name</label>
+                      <div class="field__control-wrap">
+                        <input
+                          class="field__input"
+                          id="contactName"
+                          name="name"
+                          type="text"
+                          autocomplete="name"
+                          placeholder="Nimal Perera"
+                          required
+                          aria-describedby="errorName"
+                        />
+                        <span class="field__underline" aria-hidden="true"></span>
+                      </div>
+                      <p class="field__error" id="errorName" role="alert"></p>
+                    </div>
+
+                    <div class="field" data-field="email">
+                      <label class="field__label" for="contactEmail">Email address</label>
+                      <div class="field__control-wrap">
+                        <input
+                          class="field__input"
+                          id="contactEmail"
+                          name="email"
+                          type="email"
+                          autocomplete="email"
+                          placeholder="you@example.com"
+                          required
+                          aria-describedby="errorEmail"
+                        />
+                        <span class="field__underline" aria-hidden="true"></span>
+                      </div>
+                      <p class="field__error" id="errorEmail" role="alert"></p>
+                    </div>
+                  </div>
+
+                  <div class="field" data-field="role">
+                    <label class="field__label" for="contactRole">Interested in</label>
+                    <div class="field__control-wrap">
+                      <select class="field__select" id="contactRole" name="portal_role" required aria-describedby="errorRole">
+                        <option value="Home Builder">Home Builder (Planning a house)</option>
+                        <option value="Contractor or Engineer">Contractor or Chartered Engineer</option>
+                        <option value="Shop or Skilled Worker">Hardware / Furniture Shop or Skilled Worker</option>
+                        <option value="Evaluator or Partner">Industry Partner or Reviewer</option>
+                      </select>
+                      <span class="field__underline" aria-hidden="true"></span>
+                    </div>
+                    <p class="field__error" id="errorRole" role="alert"></p>
+                  </div>
+
+                  <div class="field" data-field="message">
+                    <label class="field__label" for="contactMessage">Message</label>
+                    <div class="field__control-wrap">
+                      <textarea
+                        class="field__textarea"
+                        id="contactMessage"
+                        name="message"
+                        placeholder="Share your plot district (e.g. Colombo, Kandy, Galle), build timeline, or partnership interest..."
+                        required
+                        minlength="10"
+                        aria-describedby="errorMessage"
+                      ></textarea>
+                      <span class="field__underline" aria-hidden="true"></span>
+                    </div>
+                    <p class="field__error" id="errorMessage" role="alert"></p>
+                  </div>
+
+                  <div class="captcha-wrap" id="hcaptchaWrap" hidden>
+                    <div class="h-captcha" data-captcha="true" data-theme="dark"></div>
+                  </div>
+
+                  <div class="form-submit-row">
+                    <button type="submit" class="btn btn--honey form-submit-btn" id="contactSubmitBtn" data-magnetic>
+                      <span class="btn-spinner" aria-hidden="true"></span>
+                      <span id="contactSubmitText">Register interest</span>
+                      <svg class="icon-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                        <path d="M5 12h14M13 5l7 7-7 7" stroke-linecap="round" stroke-linejoin="round" />
+                      </svg>
+                    </button>
+                    <p class="form-privacy-note">Protected by Web3Forms anti-spam.</p>
+                  </div>
+
+                  <div class="form-feedback form-feedback--error" id="formErrorBanner" role="alert" hidden></div>
+                </form>
+
+                <div class="form-success" id="formSuccessView" role="status" aria-live="polite" hidden>
+                  <div class="form-success__icon" aria-hidden="true">
+                    <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                      <path id="successCheckPath" d="M5 13l4 4L19 7" stroke-linecap="round" stroke-linejoin="round" />
+                    </svg>
+                  </div>
+                  <h3 class="form-success__title">Interest registered.</h3>
+                  <p class="form-success__body" id="formSuccessBody">
+                    Your inquiry has been routed to hausandco.hq@gmail.com. We will follow up with early-access details.
+                  </p>
+                  <button type="button" class="btn btn--glass-dark" id="formResetBtn">Send another note</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <!-- ====================================================================
+         BESPOKE ARCHITECTURAL CONSTRUCTION-SITE FOOTER PANORAMA
+         Layered atmospheric skyline, sawtooth supply hub & batching plant,
+         engineered lattice tower crane, Geoffrey-Bawa-inspired tropical
+         modernist villa, sculpted hydraulic excavator & 3-axle mixer truck
+         ==================================================================== -->
+    <div class="footer-wrapper" id="footerWrapper">
+      <div class="footer-scene-stage" aria-hidden="true">
+        <svg
+          class="footer-scene-svg"
+          id="constructionSceneSvg"
+          viewBox="0 0 1440 280"
+          fill="none"
+          preserveAspectRatio="xMidYMax meet"
+          shape-rendering="geometricPrecision"
+        >
+          <defs>
+            <!-- Soft warm-gold daylight horizon sun glow -->
+            <radialGradient id="footerSunHalo" cx="0.64" cy="0.54" r="0.38">
+              <stop offset="0%" stop-color="#FDF4D7" stop-opacity="0.95" />
+              <stop offset="55%" stop-color="#FCF7E8" stop-opacity="0.45" />
+              <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0" />
+            </radialGradient>
+
+            <!-- Dimensional cylindrical shading for concrete mixer drum -->
+            <linearGradient id="drumShade" x1="0.2" y1="0" x2="0.8" y2="1">
+              <stop offset="0%" stop-color="#2E271E" />
+              <stop offset="48%" stop-color="#14110D" />
+              <stop offset="100%" stop-color="#090705" />
+            </linearGradient>
+
+            <!-- Warm interior architectural glass glow for villa -->
+            <linearGradient id="villaGlassGlow" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#FFFDF5" />
+              <stop offset="100%" stop-color="#F5E4B2" />
+            </linearGradient>
+
+            <!-- Subtle warm LED headlight cone -->
+            <linearGradient id="truckHeadlight" x1="0" y1="0.5" x2="1" y2="0.5">
+              <stop offset="0%" stop-color="#F0D56A" stop-opacity="0.52" />
+              <stop offset="100%" stop-color="#F0D56A" stop-opacity="0" />
+            </linearGradient>
+
+            <!-- Clip path for rotating helical mixer drum stripes -->
+            <clipPath id="mixerDrumClip">
+              <path d="M12 24C12 11 28 3.5 49 4.5C64.5 5.2 75 12.5 75 23.5C75 33.5 63.5 39 44.5 39C24.5 39 12 33.8 12 24Z" />
+            </clipPath>
+          </defs>
+
+          <!-- LAYER 1: LUMINOUS ARCHITECTURAL ATMOSPHERE & DISTANT SKYLINE -->
+          <rect x="0" y="0" width="1440" height="274" fill="url(#footerSunHalo)" />
+
+          <!-- Subtle architectural elevation datum hairline -->
+          <line x1="0" y1="96" x2="1440" y2="96" stroke="#C79A2B" stroke-opacity="0.08" stroke-width="1" stroke-dasharray="4 8" />
+
+          <!-- Whisper-soft distant Colombo & highland horizon silhouette -->
+          <g id="distantSkyline">
+            <!-- Rolling coastal ridge -->
+            <path d="M0 274V238Q180 218 390 236T820 226T1220 234T1440 222V274Z" fill="#F6EFE0" />
+            <!-- Distant modern high-rise skyline silhouettes -->
+            <g fill="#EFE4C8">
+              <rect x="652" y="176" width="26" height="98" rx="1.5" />
+              <rect x="684" y="152" width="32" height="122" rx="1.5" />
+              <rect x="722" y="186" width="24" height="88" rx="1.5" />
+              <path d="M778 274V162L794 148L810 162V274Z" />
+              <rect x="818" y="170" width="36" height="104" rx="1.5" />
+              <rect x="862" y="192" width="28" height="82" rx="1.5" />
+              <rect x="898" y="164" width="22" height="110" rx="1.5" />
+            </g>
+            <!-- Distant subtle background tower crane -->
+            <g stroke="#DECBA0" stroke-width="1.4">
+              <line x1="836" y1="106" x2="836" y2="174" />
+              <line x1="794" y1="116" x2="906" y2="116" />
+              <line x1="836" y1="106" x2="902" y2="116" stroke-width="0.9" />
+              <line x1="836" y1="106" x2="798" y2="116" stroke-width="0.9" />
+              <line id="bgCraneCable" x1="884" y1="116" x2="884" y2="146" stroke-width="1" />
+            </g>
+          </g>
+
+          <!-- LAYER 2: MID-GROUND ARCHITECTURAL MATERIALS YARD (behind truck lane) -->
+          <g id="midgroundYard">
+            <!-- Stacked precast concrete girders & golden safety cones -->
+            <g fill="#E6D7B2">
+              <rect x="710" y="264" width="54" height="10" rx="1.5" />
+              <rect x="716" y="253" width="42" height="9" rx="1.5" fill="#D9C48E" />
+              <rect x="722" y="244" width="30" height="7" rx="1" fill="#E6D7B2" />
+            </g>
+            <!-- Minimalist safety cones -->
+            <path d="M694 274L698 259H701L705 274Z" fill="#C79A2B" />
+            <rect x="696" y="265" width="7" height="2.2" fill="#FFFFFF" />
+            <path d="M770 274L774 259H777L781 274Z" fill="#C79A2B" />
+            <rect x="772" y="265" width="7" height="2.2" fill="#FFFFFF" />
+          </g>
+
+          <!-- LAYER 3A: LUSH SCULPTED SRI LANKAN COCONUT PALMS (10 layered fronds each) -->
+          <g id="sitePalms">
+            <!-- Mid-road landmark coconut palm (x = 636) -->
+            <path d="M633 274Q642 224 635 162H640Q649 224 642 274Z" fill="#14110D" />
+            <g id="palmCrown1" transform="translate(637, 162)">
+              <!-- Back depth fronds -->
+              <g fill="#3E3529">
+                <path d="M0 0C-22 -24 -40 -20 -48 -8C-31 -13 -15 -8 0 0Z" />
+                <path d="M0 0C22 -25 40 -20 49 -7C31 -13 15 -8 0 0Z" />
+                <path d="M0 0C-12 -28 -2 -42 10 -37C6 -24 3 -12 0 0Z" />
+                <path d="M0 0C10 -28 24 -36 33 -28C20 -21 10 -11 0 0Z" />
+              </g>
+              <!-- Foreground sweeping fronds -->
+              <g fill="#14110D">
+                <path d="M0 0C-22 -14 -43 -6 -52 10C-34 -1 -16 -2 0 0Z" />
+                <path d="M0 0C24 -14 45 -5 54 11C35 -1 17 -2 0 0Z" />
+                <path d="M0 0C-18 2 -33 14 -38 28C-24 16 -12 8 0 0Z" />
+                <path d="M0 0C18 3 32 15 36 28C23 16 11 8 0 0Z" />
+                <path d="M0 0C-28 -18 -46 -12 -52 0C-35 -9 -17 -6 0 0Z" />
+                <path d="M0 0C28 -18 46 -12 52 0C35 -9 17 -6 0 0Z" />
+              </g>
+              <!-- Tiny golden coconuts cluster -->
+              <circle cx="-3" cy="5" r="2.6" fill="#8C6A12" />
+              <circle cx="3" cy="5.5" r="2.6" fill="#C79A2B" />
+              <circle cx="0" cy="8" r="2.4" fill="#8C6A12" />
+            </g>
+
+            <!-- Villa approach palm (x = 958) -->
+            <path d="M956 274Q950 230 956 184H960Q956 230 963 274Z" fill="#14110D" />
+            <g id="palmCrown2" transform="translate(958, 184)">
+              <g fill="#3E3529">
+                <path d="M0 0C-18 -20 -34 -16 -41 -6C-26 -10 -12 -6 0 0Z" />
+                <path d="M0 0C18 -20 34 -16 42 -6C26 -10 12 -6 0 0Z" />
+                <path d="M0 0C-8 -24 2 -34 11 -30C7 -19 4 -9 0 0Z" />
+              </g>
+              <g fill="#14110D">
+                <path d="M0 0C-19 -11 -37 -4 -44 9C-28 -1 -14 -1 0 0Z" />
+                <path d="M0 0C20 -11 38 -4 45 9C29 -1 14 -1 0 0Z" />
+                <path d="M0 0C-14 2 -27 12 -31 24C-19 14 -9 7 0 0Z" />
+                <path d="M0 0C15 3 26 13 30 24C19 14 9 7 0 0Z" />
+              </g>
+              <circle cx="-2.5" cy="4.5" r="2.2" fill="#8C6A12" />
+              <circle cx="2.5" cy="5" r="2.2" fill="#C79A2B" />
+            </g>
+
+            <!-- Far-right estate palm (x = 1396 — 100% unclipped inside 1440) -->
+            <path d="M1394 274Q1388 224 1394 164H1399Q1394 224 1402 274Z" fill="#14110D" />
+            <g id="palmCrown3" transform="translate(1396, 164)">
+              <g fill="#3E3529">
+                <path d="M0 0C-20 -22 -37 -18 -44 -7C-29 -12 -14 -7 0 0Z" />
+                <path d="M0 0C18 -22 33 -18 39 -7C25 -12 12 -7 0 0Z" />
+                <path d="M0 0C-10 -26 0 -38 11 -33C7 -21 3 -10 0 0Z" />
+              </g>
+              <g fill="#14110D">
+                <path d="M0 0C-21 -13 -40 -5 -48 10C-31 -1 -15 -2 0 0Z" />
+                <path d="M0 0C20 -13 35 -5 41 9C27 -1 13 -2 0 0Z" />
+                <path d="M0 0C-16 2 -30 14 -34 26C-21 15 -10 8 0 0Z" />
+                <path d="M0 0C15 3 26 14 29 25C18 14 9 7 0 0Z" />
+              </g>
+              <circle cx="-2.5" cy="5" r="2.4" fill="#8C6A12" />
+              <circle cx="2.5" cy="5" r="2.4" fill="#C79A2B" />
+            </g>
+          </g>
+
+          <!-- LAYER 3B: MODERN BATCHING PLANT & SAWTOOTH ARCHITECTURAL SUPPLY HUB -->
+          <g id="siteDepot">
+            <!-- Soft rising silo exhaust wisps -->
+            <g id="siloSteam" fill="#E8D8AD" opacity="0.55">
+              <circle cx="58" cy="96" r="5" />
+              <circle cx="66" cy="86" r="7" />
+              <circle cx="76" cy="77" r="4.5" />
+            </g>
+
+            <!-- Cement Batching Silo (grounded at y = 274) -->
+            <rect x="53" y="102" width="10" height="8" rx="1" fill="#8C6A12" />
+            <path d="M32 132L58 108L84 132V214L72 236H44L32 214V132Z" fill="#14110D" />
+            <!-- Silo structural legs & cross-bracing -->
+            <line x1="44" y1="234" x2="36" y2="274" stroke="#14110D" stroke-width="4.2" />
+            <line x1="72" y1="234" x2="80" y2="274" stroke="#14110D" stroke-width="4.2" />
+            <line x1="40" y1="254" x2="76" y2="254" stroke="#14110D" stroke-width="2.2" />
+            <line x1="42" y1="242" x2="75" y2="266" stroke="#8C6A12" stroke-width="1.3" />
+            <!-- Silo handrail & gold trim bands -->
+            <line x1="28" y1="132" x2="88" y2="132" stroke="#C79A2B" stroke-width="3" />
+            <rect x="32" y="142" width="52" height="2" fill="#F3E6BE" opacity="0.45" />
+            <rect x="32" y="206" width="52" height="2.5" fill="#C79A2B" />
+
+            <!-- Spinning Precision Cyclone Turbine centered at (58, 174) -->
+            <g id="siloRotor" transform="translate(58, 174)">
+              <circle cx="0" cy="0" r="13" fill="#FFFFFF" stroke="#C79A2B" stroke-width="2" />
+              <path d="M0 -10L3 -3L10 0L3 3L0 10L-3 3L-10 0L-3 -3Z" fill="#14110D" />
+              <circle cx="0" cy="0" r="2.8" fill="#C79A2B" />
+            </g>
+
+            <!-- Modern Sawtooth Architectural Material Supply Hub (x = 100..260, y = 274) -->
+            <path d="M100 160L148 134V160L196 134V160L244 134V160H260V274H100V160Z" fill="#14110D" />
+            <!-- Glowing sawtooth skylight strips -->
+            <path d="M144 139V158M192 139V158M240 139V158" stroke="#F8EDB5" stroke-width="3.2" stroke-linecap="round" />
+            <!-- Clean architectural clerestory window strip -->
+            <rect x="114" y="168" width="132" height="5" rx="1.5" fill="#C79A2B" />
+            <g fill="#F8EDB5" opacity="0.88">
+              <rect x="116" y="178" width="14" height="5" rx="0.8" />
+              <rect x="135" y="178" width="14" height="5" rx="0.8" />
+              <rect x="154" y="178" width="14" height="5" rx="0.8" />
+              <rect x="173" y="178" width="14" height="5" rx="0.8" />
+              <rect x="192" y="178" width="14" height="5" rx="0.8" />
+              <rect x="211" y="178" width="14" height="5" rx="0.8" />
+              <rect x="230" y="178" width="14" height="5" rx="0.8" />
+            </g>
+
+            <!-- Two Deep Illuminated Loading Bays -->
+            <rect x="114" y="194" width="60" height="80" rx="2.5" fill="url(#villaGlassGlow)" />
+            <rect x="186" y="194" width="60" height="80" rx="2.5" fill="url(#villaGlassGlow)" />
+            <!-- Rolled segmented bay shutters -->
+            <rect x="114" y="194" width="60" height="14" fill="#2A241C" />
+            <line x1="114" y1="201" x2="174" y2="201" stroke="#C79A2B" stroke-width="1" opacity="0.6" />
+            <rect x="186" y="194" width="60" height="14" fill="#2A241C" />
+            <line x1="186" y1="201" x2="246" y2="201" stroke="#C79A2B" stroke-width="1" opacity="0.6" />
+            <!-- Neatly stacked timber & material crates inside bays -->
+            <rect x="122" y="261" width="44" height="13" rx="1.5" fill="#14110D" />
+            <rect x="126" y="249" width="36" height="10" rx="1.5" fill="#C79A2B" />
+            <rect x="130" y="239" width="28" height="8" rx="1" fill="#8C6A12" />
+            <rect x="194" y="259" width="44" height="15" rx="1.5" fill="#C79A2B" />
+            <rect x="198" y="247" width="36" height="10" rx="1.5" fill="#14110D" />
+
+            <!-- Cantilevered Steel Awning Canopy with Tension Rod -->
+            <rect x="260" y="188" width="32" height="5.5" rx="1.5" fill="#14110D" />
+            <line x1="260" y1="168" x2="287" y2="188" stroke="#C79A2B" stroke-width="1.6" />
+          </g>
+
+          <!-- LAYER 3C: ENGINEERED LATTICE TOWER CRANE (mast x = 290..308, jib y = 54..65) -->
+          <g id="towerCrane">
+            <!-- Stepped Concrete Foundation Plinth (y = 256..274) -->
+            <rect x="278" y="264" width="42" height="10" rx="1.5" fill="#14110D" />
+            <rect x="284" y="256" width="30" height="9" rx="1" fill="#2A241C" />
+            <rect x="284" y="256" width="30" height="2.5" fill="#C79A2B" />
+
+            <!-- Engineered Twin-Chord Lattice Mast -->
+            <line x1="290" y1="54" x2="290" y2="256" stroke="#14110D" stroke-width="2.8" />
+            <line x1="308" y1="54" x2="308" y2="256" stroke="#14110D" stroke-width="2.8" />
+            <!-- Clean alternating lattice diagonal + horizontal struts -->
+            <path
+              d="M290 60H308L290 78H308L290 96H308L290 114H308L290 132H308L290 150H308L290 168H308L290 186H308L290 204H308L290 222H308L290 240H308L290 256"
+              stroke="#14110D"
+              stroke-width="1.35"
+              stroke-linejoin="round"
+            />
+            <path
+              d="M308 60L290 78M308 96L290 114M308 132L290 150M308 168L290 186M308 204L290 222M308 240L290 256"
+              stroke="#C79A2B"
+              stroke-width="1"
+              opacity="0.7"
+            />
+
+            <!-- Tapered Cathead A-Frame Spire -->
+            <path d="M290 54L299 16L308 54Z" fill="#14110D" />
+            <circle id="craneBeaconHalo" cx="299" cy="16" r="10" fill="#F3E6BE" opacity="0.75" />
+            <circle id="craneBeacon" cx="299" cy="16" r="3.4" fill="#C79A2B" />
+
+            <!-- Taut Steel Forestay & Backstay Tension Cables -->
+            <line x1="299" y1="18" x2="218" y2="54" stroke="#14110D" stroke-width="1.5" />
+            <line x1="299" y1="18" x2="466" y2="54" stroke="#14110D" stroke-width="1.5" />
+            <line x1="299" y1="18" x2="582" y2="54" stroke="#14110D" stroke-width="1.3" />
+
+            <!-- Full-Span Open-Truss Horizontal Jib (x = 210..594) -->
+            <line x1="210" y1="54" x2="594" y2="54" stroke="#14110D" stroke-width="2.6" stroke-linecap="round" />
+            <line x1="210" y1="65" x2="594" y2="65" stroke="#14110D" stroke-width="2.4" stroke-linecap="round" />
+            <path
+              d="M216 65L228 54L240 65L252 54L264 65L276 54L288 65M310 54L322 65L334 54L346 65L358 54L370 65L382 54L394 65L406 54L418 65L430 54L442 65L454 54L466 65L478 54L490 65L502 54L514 65L526 54L538 65L550 54L562 65L574 54L586 65L594 54"
+              stroke="#14110D"
+              stroke-width="1.25"
+              stroke-linejoin="round"
+            />
+            <line x1="210" y1="60" x2="590" y2="60" stroke="#C79A2B" stroke-width="0.9" opacity="0.55" />
+
+            <!-- Stacked Ballast Counterweight Slabs -->
+            <rect x="214" y="65" width="38" height="17" rx="1.5" fill="#14110D" />
+            <line x1="224" y1="65" x2="224" y2="82" stroke="#FFFFFF" stroke-width="1.2" />
+            <line x1="234" y1="65" x2="234" y2="82" stroke="#FFFFFF" stroke-width="1.2" />
+            <line x1="244" y1="65" x2="244" y2="82" stroke="#FFFFFF" stroke-width="1.2" />
+            <rect x="214" y="79" width="38" height="3" fill="#C79A2B" />
+
+            <!-- Slewing Collar & Panoramic Glazed Operator Cabin -->
+            <rect x="287" y="65" width="24" height="5" fill="#C79A2B" />
+            <path d="M309 68H335L340 86H309V68Z" fill="#14110D" />
+            <path d="M313 71H332L336 82H313V71Z" fill="url(#villaGlassGlow)" />
+            <line x1="322" y1="71" x2="322" y2="82" stroke="#14110D" stroke-width="1.1" />
+
+            <!-- Animated Trolley, Twin Hoist Ropes & Architectural Steel Truss Girder -->
+            <g id="craneTrolley" transform="translate(390, 66)">
+              <rect x="-14" y="-1" width="28" height="6.5" rx="1.5" fill="#C79A2B" />
+              <circle cx="-8" cy="5.5" r="2.2" fill="#14110D" />
+              <circle cx="8" cy="5.5" r="2.2" fill="#14110D" />
+              <!-- Twin parallel hoist cables -->
+              <line id="craneCableL" x1="-2.2" y1="6.5" x2="-2.2" y2="62" stroke="#14110D" stroke-width="1.2" />
+              <line id="craneCableR" x1="2.2" y1="6.5" x2="2.2" y2="62" stroke="#14110D" stroke-width="1.2" />
+              <!-- Pulley Hook Block & Suspended Architectural Beam -->
+              <g id="craneHookGroup" transform="translate(0, 62)">
+                <rect x="-6.5" y="-3" width="13" height="9.5" rx="2" fill="#14110D" />
+                <circle cx="0" cy="1.8" r="2.2" fill="#C79A2B" />
+                <path d="M0 6.5V11C0 14.5 4.5 14.5 4.5 11.5" stroke="#14110D" stroke-width="2" stroke-linecap="round" />
+                <line x1="0" y1="13" x2="-28" y2="26" stroke="#14110D" stroke-width="1.25" />
+                <line x1="0" y1="13" x2="28" y2="26" stroke="#14110D" stroke-width="1.25" />
+                <!-- Engineered I-Beam Truss Girder -->
+                <rect x="-36" y="25" width="72" height="11" rx="1.5" fill="#14110D" />
+                <rect x="-34" y="27.5" width="68" height="6" rx="1" fill="#C79A2B" />
+                <path d="M-30 33.5L-22 27.5L-14 33.5L-6 27.5L2 33.5L10 27.5L18 33.5L26 27.5L32 33.5" stroke="#14110D" stroke-width="1.1" />
+              </g>
+            </g>
+          </g>
+
+          <!-- LAYER 3D: ICONIC HAUS & CO ARCHITECTURAL PRISM FLYING ARC -->
+          <g id="flyingBeam" transform="translate(274, 162)" opacity="0">
+            <path d="M0 2L14 8.5L0 15L-14 8.5Z" fill="#F8EDB5" stroke="#14110D" stroke-width="0.9" />
+            <path d="M0 -3.5L14 3L0 9.5L-14 3Z" fill="#F0D56A" stroke="#14110D" stroke-width="0.9" />
+            <path d="M0 -9L14 -2.5L0 4L-14 -2.5Z" fill="#C99A2E" stroke="#14110D" stroke-width="0.9" />
+          </g>
+
+          <!-- LAYER 3E: CONTEMPORARY SRI LANKAN TROPICAL MODERNIST VILLA (x = 978..1228) -->
+          <g id="siteHouse">
+            <!-- Delicate Gold Tubular Architectural Scaffolding on Left Flank -->
+            <g stroke="#C79A2B" stroke-width="1.5">
+              <line x1="980" y1="138" x2="980" y2="274" />
+              <line x1="998" y1="138" x2="998" y2="274" />
+              <line x1="977" y1="168" x2="1001" y2="168" stroke-width="2" />
+              <line x1="977" y1="204" x2="1001" y2="204" stroke-width="2" />
+              <line x1="977" y1="240" x2="1001" y2="240" stroke-width="2" />
+              <line x1="980" y1="168" x2="998" y2="204" opacity="0.65" />
+              <line x1="998" y1="204" x2="980" y2="240" opacity="0.65" />
+            </g>
+
+            <!-- Cantilevered Tropical Modernist Pavilion Roof + Warm Timber Soffit -->
+            <path d="M994 134L1112 108L1226 134H994Z" fill="#14110D" />
+            <rect x="990" y="132" width="240" height="6" rx="2" fill="#14110D" />
+            <rect x="996" y="138" width="228" height="3" fill="#C79A2B" />
+
+            <!-- Upper Cantilevered Suite Volume (y = 141..202) -->
+            <rect x="1006" y="141" width="204" height="60" fill="#14110D" />
+            <!-- Timber Vertical Privacy Louvres on Left Wing -->
+            <g stroke="#C79A2B" stroke-width="2" opacity="0.9">
+              <line x1="1016" y1="147" x2="1016" y2="195" />
+              <line x1="1022" y1="147" x2="1022" y2="195" />
+              <line x1="1028" y1="147" x2="1028" y2="195" />
+              <line x1="1034" y1="147" x2="1034" y2="195" />
+              <line x1="1040" y1="147" x2="1040" y2="195" />
+            </g>
+            <!-- Upper Panoramic Suite Windows (warm glow on delivery arrival!) -->
+            <rect class="house-win" x="1052" y="149" width="66" height="40" rx="2" fill="#F3E6BE" />
+            <rect class="house-win" x="1126" y="149" width="72" height="40" rx="2" fill="#F3E6BE" />
+            <!-- Crisp architectural window mullions -->
+            <g stroke="#14110D" stroke-width="1.4">
+              <line x1="1085" y1="149" x2="1085" y2="189" />
+              <line x1="1162" y1="149" x2="1162" y2="189" />
+            </g>
+            <!-- Upper Balcony Glass Balustrade -->
+            <rect x="1050" y="180" width="150" height="14" fill="#FFFFFF" fill-opacity="0.34" stroke="#14110D" stroke-width="1.2" />
+
+            <!-- Bold Cantilevered Mid-Floor Concrete Slab -->
+            <rect x="994" y="198" width="232" height="7" rx="2" fill="#14110D" />
+            <rect x="998" y="205" width="224" height="2.8" fill="#C79A2B" />
+
+            <!-- Ground Floor Double-Wide Living Pavilion (y = 207..274) -->
+            <rect x="1014" y="207" width="188" height="67" fill="#14110D" />
+            <!-- Sculpted Architectural Pivot Entrance -->
+            <rect x="1028" y="220" width="32" height="54" rx="1.5" fill="#FFFFFF" />
+            <rect x="1032" y="224" width="24" height="50" fill="#8C6A12" />
+            <circle cx="1051" cy="249" r="1.8" fill="#F8EDB5" />
+
+            <!-- Ground Floor Panoramic Living Room Glazing + Interior Silhouette -->
+            <rect class="house-win" x="1074" y="218" width="114" height="48" rx="2" fill="#F3E6BE" />
+            <!-- Minimalist interior pendant lights & floating stair detail -->
+            <g stroke="#8C6A12" stroke-width="1.1" opacity="0.65">
+              <line x1="1102" y1="218" x2="1102" y2="232" />
+              <circle cx="1102" cy="234" r="2.8" fill="#C79A2B" stroke="none" />
+              <line x1="1158" y1="218" x2="1158" y2="230" />
+              <circle cx="1158" cy="232" r="2.8" fill="#C79A2B" stroke="none" />
+            </g>
+            <g stroke="#14110D" stroke-width="1.5">
+              <line x1="1112" y1="218" x2="1112" y2="266" />
+              <line x1="1150" y1="218" x2="1150" y2="266" />
+            </g>
+
+            <!-- Layered Sculptural Tropical Courtyard Hedges (flush at y = 274) -->
+            <path d="M992 274A17 17 0 0 1 1026 274Z" fill="#EFE0B2" />
+            <path d="M1006 274A11 11 0 0 1 1028 274Z" fill="#DFC889" />
+            <path d="M1188 274A20 20 0 0 1 1228 274Z" fill="#EFE0B2" />
+            <path d="M1202 274A13 13 0 0 1 1228 274Z" fill="#DFC889" />
+          </g>
+
+          <!-- LAYER 3F: SCULPTED HYDRAULIC EXCAVATOR (facing left at x = 1288, y = 274) -->
+          <g id="siteExcavator" transform="translate(1288, 214)">
+            <!-- Layered golden earth grading mound (flush at y = 60 => 274.0) -->
+            <path d="M-56 60Q-34 34 -10 60Z" fill="#EFE0B2" />
+            <path d="M-44 60Q-29 44 -15 60Z" fill="#C79A2B" opacity="0.42" />
+
+            <!-- Articulated Gooseneck Boom -> Dipper -> Toothed Bucket (exact local 0,0 pins) -->
+            <g id="excBoom" transform="translate(20, 26)">
+              <!-- Tapered curved gooseneck boom -->
+              <path d="M0 0L-19 -28L-43 -23" stroke="#14110D" stroke-width="7.2" stroke-linecap="round" stroke-linejoin="round" />
+              <!-- Hydraulic lift cylinder -->
+              <line x1="-6" y1="-2" x2="-20" y2="-22" stroke="#C79A2B" stroke-width="2.4" stroke-linecap="round" />
+              <line x1="-20" y1="-22" x2="-28" y2="-24" stroke="#E5D19B" stroke-width="1.6" stroke-linecap="round" />
+              <g id="excDipper" transform="translate(-43, -23)">
+                <line x1="0" y1="0" x2="-12" y2="30" stroke="#14110D" stroke-width="5.6" stroke-linecap="round" />
+                <line x1="2.5" y1="5" x2="-7" y2="24" stroke="#C79A2B" stroke-width="1.8" stroke-linecap="round" />
+                <g id="excBucket" transform="translate(-12, 30)">
+                  <path d="M3 -2L-14 -4.5L-10 12C-3 15.5 5 10 3 -2Z" fill="#14110D" />
+                  <line x1="-12" y1="3.5" x2="-18" y2="5.5" stroke="#C79A2B" stroke-width="2" stroke-linecap="round" />
+                  <line x1="-10.5" y1="9" x2="-16.5" y2="11" stroke="#C79A2B" stroke-width="2" stroke-linecap="round" />
+                  <circle cx="0" cy="0" r="2.2" fill="#C79A2B" />
+                </g>
+                <circle cx="0" cy="0" r="2.6" fill="#C79A2B" />
+              </g>
+              <circle cx="0" cy="0" r="3" fill="#C79A2B" />
+            </g>
+
+            <!-- Slewing Turntable & Sculpted Excavator Cabin -->
+            <rect x="22" y="37" width="36" height="5.5" fill="#C79A2B" />
+            <!-- Exhaust stack -->
+            <path d="M62 11V4L66 2" stroke="#14110D" stroke-width="2.4" stroke-linecap="round" />
+            <!-- Upper curved house & counterweight -->
+            <path d="M14 24L21 9H68C74 9 78 14 78 21V38H14V24Z" fill="#14110D" />
+            <!-- Panoramic cab glazing + subtle seated operator -->
+            <path d="M20 24L25 12H43V25H20V24Z" fill="url(#villaGlassGlow)" />
+            <circle cx="34" cy="17.5" r="2.5" fill="#2A241C" />
+            <path d="M31 24.5C31 21 37 21 37 24.5Z" fill="#2A241C" />
+            <!-- Counterweight Haus & Co gold accent stripes -->
+            <rect x="49" y="15" width="23" height="2.8" rx="1.2" fill="#C79A2B" />
+            <rect x="49" y="21.5" width="23" height="2.2" rx="1" fill="#F3E6BE" opacity="0.85" />
+            <rect x="49" y="27" width="18" height="2" rx="1" fill="#C79A2B" opacity="0.7" />
+
+            <!-- Heavy Beveled Crawler Tracks (y = 42..60 => 214 + 60 = 274.0 FLUSH!) -->
+            <rect x="4" y="42" width="76" height="18" rx="9" fill="#14110D" />
+            <rect x="11" y="46.5" width="62" height="9" rx="4.5" fill="#2A241C" />
+            <circle cx="15" cy="51" r="4.5" fill="#C79A2B" />
+            <circle cx="31" cy="51" r="2.8" fill="#F3E6BE" />
+            <circle cx="46" cy="51" r="2.8" fill="#F3E6BE" />
+            <circle cx="69" cy="51" r="4.5" fill="#C79A2B" />
+          </g>
+
+          <!-- LAYER 3G: SCULPTED 3-AXLE HEAVY CONCRETE MIXER TRUCK (124x64, flush at y = 274.0) -->
+          <g id="truckPos" transform="translate(320, 210)">
+            <g id="truckFlip" transform="translate(62, 0) scale(1, 1) translate(-62, 0)">
+              <g id="truckBody" transform="translate(0, 0)">
+                <!-- Subtle warm LED headlight beam -->
+                <polygon points="122,36 164,25 164,50 122,42" fill="url(#truckHeadlight)" />
+
+                <!-- Rear feed hopper & rotating concrete discharge chute -->
+                <path d="M5 10H16L13 18H7L5 10Z" fill="#14110D" />
+                <path d="M1 16L13 21L11 26L-1 21Z" fill="#C79A2B" />
+
+                <!-- Drum cradle pedestals -->
+                <rect x="17" y="34" width="6" height="10" fill="#14110D" />
+                <rect x="65" y="33" width="7" height="11" fill="#14110D" />
+
+                <!-- Dimensional Shaded Concrete Mixer Drum with Clipped Rolling Stripes -->
+                <path d="M12 24C12 11 28 3.5 49 4.5C64.5 5.2 75 12.5 75 23.5C75 33.5 63.5 39 44.5 39C24.5 39 12 33.8 12 24Z" fill="url(#drumShade)" />
+                <g clip-path="url(#mixerDrumClip)">
+                  <g id="drumStripes" transform="translate(0, 0)">
+                    <path d="M-36 44L-18 -4M-12 44L6 -4M12 44L30 -4M36 44L54 -4M60 44L78 -4M84 44L102 -4" stroke="#C79A2B" stroke-width="6.2" />
+                    <path d="M-24 44L-6 -4M0 44L18 -4M24 44L42 -4M48 44L66 -4M72 44L90 -4M96 44L114 -4" stroke="#F3E6BE" stroke-width="2.4" />
+                  </g>
+                </g>
+                <!-- Crisp drum seam ring & specular rim -->
+                <path d="M12 24C12 11 28 3.5 49 4.5C64.5 5.2 75 12.5 75 23.5C75 33.5 63.5 39 44.5 39C24.5 39 12 33.8 12 24Z" stroke="#14110D" stroke-width="1.8" />
+                <path d="M24 9C35 6.5 48 6.8 59 10" stroke="#FFFFFF" stroke-opacity="0.22" stroke-width="1.6" stroke-linecap="round" />
+
+                <!-- Sculpted Modern Cab-Over Truck Cabin -->
+                <path d="M81 14C81 12.2 82.4 11 84.2 11H106C109.5 11 112.5 13.2 114.8 17.5L122 29V44H81V14Z" fill="#14110D" />
+                <!-- Wrap-around panoramic windshield with subtle diagonal reflection -->
+                <path d="M87 16H104.5L113 28.5H87V16Z" fill="#FFFFFF" />
+                <path d="M98 16L93 28.5H97L102 16Z" fill="#F3E6BE" opacity="0.65" />
+                <!-- Side wing mirror -->
+                <line x1="112" y1="18" x2="116" y2="18" stroke="#14110D" stroke-width="1.4" />
+                <rect x="115" y="16" width="2.4" height="6.5" rx="1" fill="#14110D" />
+                <!-- Door handle, gold branding bar, front grille & warm headlight -->
+                <rect x="87" y="33" width="14" height="2.4" rx="1" fill="#C79A2B" />
+                <rect x="112" y="32" width="8" height="2" rx="0.8" fill="#F3E6BE" opacity="0.65" />
+                <rect x="115" y="36.5" width="6.5" height="3.5" rx="1" fill="#F0D56A" />
+
+                <!-- Continuous Heavy Chassis with 3 TRUE Transparent Wheel Wells (ZERO white cutouts!) -->
+                <path
+                  d="M4 42H121A2 2 0 0 1 123 44V52A1 1 0 0 1 122 53H112A12 12 0 0 0 88 53H58A12 12 0 0 0 34 53A12 12 0 0 0 10 53H5A1 1 0 0 1 4 52V42Z"
+                  fill="#14110D"
+                />
+                <!-- Mid fuel tank & chrome step -->
+                <rect x="63" y="45" width="18" height="7" rx="1.5" fill="#2D261D" stroke="#C79A2B" stroke-width="1" />
+              </g>
+
+              <!-- 3 Exact-Contact Heavy Spoked Wheels (210 + 54 + 10 = 274.0 FLUSH ON ROAD!) -->
+              <g id="truckWheelRear1" transform="translate(22, 54)">
+                <circle r="10" fill="#14110D" />
+                <circle r="5.8" fill="#FFFFFF" />
+                <line x1="-5.5" y1="0" x2="5.5" y2="0" stroke="#14110D" stroke-width="1.4" />
+                <line x1="0" y1="-5.5" x2="0" y2="5.5" stroke="#14110D" stroke-width="1.4" />
+                <circle r="2.6" fill="#C79A2B" />
+              </g>
+              <g id="truckWheelRear2" transform="translate(46, 54)">
+                <circle r="10" fill="#14110D" />
+                <circle r="5.8" fill="#FFFFFF" />
+                <line x1="-5.5" y1="0" x2="5.5" y2="0" stroke="#14110D" stroke-width="1.4" />
+                <line x1="0" y1="-5.5" x2="0" y2="5.5" stroke="#14110D" stroke-width="1.4" />
+                <circle r="2.6" fill="#C79A2B" />
+              </g>
+              <g id="truckWheelFront" transform="translate(100, 54)">
+                <circle r="10" fill="#14110D" />
+                <circle r="5.8" fill="#FFFFFF" />
+                <line x1="-5.5" y1="0" x2="5.5" y2="0" stroke="#14110D" stroke-width="1.4" />
+                <line x1="0" y1="-5.5" x2="0" y2="5.5" stroke="#14110D" stroke-width="1.4" />
+                <circle r="2.6" fill="#C79A2B" />
+              </g>
+            </g>
+          </g>
+
+          <!-- INTEGRATED FLUSH ROAD HORIZON (y = 274..280 => mathematically ZERO gap at any zoom!) -->
+          <rect x="0" y="274" width="1440" height="6" fill="#14110D" />
+        </svg>
+      </div>
+
+      <div class="footer-horizon-road" aria-hidden="true"></div>
+
+      <!-- Modern 4-Column Glassmorphism Footer + Interactive Regions Accordion -->
+      <footer class="site-footer" id="siteFooter">
+        <div class="container">
+          <div class="footer-grid-4">
+            <div data-footer-col>
+              <a href="#top" class="footer-badge-card" aria-label="Haus and Co — Back to top">
+                <span class="brand-lockup">
+                  <svg class="brand-lockup__svg" viewBox="0 0 88 72" fill="none" aria-hidden="true">
+                    <path d="M44 35L81 51.5C83 52.4 83 54.6 81 55.5L46 70.8C44.7 71.4 43.3 71.4 42 70.8L7 55.5C5 54.6 5 52.4 7 51.5L44 35Z" fill="#F8EDB5" />
+                    <path d="M44 20L81 36.5C83 37.4 83 39.6 81 40.5L46 55.8C44.7 56.4 43.3 56.4 42 55.8L7 40.5C5 39.6 5 37.4 7 36.5L44 20Z" fill="#F0D56A" />
+                    <path d="M44 2L81 20.5C83 21.5 83 23.8 81 24.8L46 42.3C44.7 42.9 43.3 42.9 42 42.3L7 24.8C5 23.8 5 21.5 7 20.5L44 2Z" fill="#C99A2E" />
+                  </svg>
+                  <span class="brand-lockup__text">Haus &amp; Co</span>
+                </span>
+                <span class="footer-badge-tagline">From floor plan to finished home.</span>
+              </a>
+              <div class="footer-legal-links">
+                <a href="#early-access">Early Access</a>
+                <a href="#team">Founding Team</a>
+              </div>
+            </div>
+
+            <div data-footer-col>
+              <h2 class="footer-col__heading">Platform</h2>
+              <ul class="footer-col__list">
+                <li><a href="#problem">Overview</a></li>
+                <li><a href="#exteriors">Luxury Residences</a></li>
+                <li><a href="#journey">Six Stages in Motion</a></li>
+                <li><a href="#interiors">Luxury Interiors</a></li>
+                <li><a href="#portals">Three Portals</a></li>
+                <li><a href="#plans">Free vs. Premium</a></li>
+              </ul>
+            </div>
+
+            <div data-footer-col>
+              <h2 class="footer-col__heading">Contact</h2>
+              <ul class="footer-col__list">
+                <li><a href="mailto:hausandco.hq@gmail.com">hausandco.hq@gmail.com</a></li>
+                <li><span>Colombo, Sri Lanka</span></li>
+                <li><span>Western · Central · Southern</span></li>
+                <li><a href="#team">Thenuja · Kaveesha · Thenuk · Dinel · Manishka</a></li>
+              </ul>
+            </div>
+
+            <div data-footer-col>
+              <h2 class="footer-col__heading">Ready to build?</h2>
+              <p class="footer-cta-copy">
+                Begin your Sri Lankan residential project with clarity — join early access or onboard your engineering or supply team.
+              </p>
+              <a href="#early-access" class="btn btn--honey" data-magnetic>
+                <span>Request early access</span>
+                <svg class="icon-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <path d="M5 12h14M13 5l7 7-7 7" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </a>
+            </div>
+          </div>
+
+          <div class="footer-regions">
+            <h2 class="footer-regions__heading">Sri Lanka Regions</h2>
+            <div class="region-accordion" id="regionAccordion">
+              <div class="region-accordion__item">
+                <button type="button" class="region-accordion__trigger" aria-expanded="false" data-region-trigger>
+                  <span>Colombo &amp; Western Province</span>
+                  <svg class="region-accordion__chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                    <path d="M6 9l6 6 6-6" stroke-linecap="round" stroke-linejoin="round" />
+                  </svg>
+                </button>
+                <div class="region-accordion__panel">
+                  <div class="region-accordion__inner">
+                    <span class="region-chip">Colombo</span>
+                    <span class="region-chip">Dehiwala &amp; Mount Lavinia</span>
+                    <span class="region-chip">Maharagama &amp; Nawala</span>
+                    <span class="region-chip">Negombo &amp; Gampaha</span>
+                    <span class="region-chip">Kalutara</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="region-accordion__item">
+                <button type="button" class="region-accordion__trigger" aria-expanded="false" data-region-trigger>
+                  <span>Kandy &amp; Central Highlands</span>
+                  <svg class="region-accordion__chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                    <path d="M6 9l6 6 6-6" stroke-linecap="round" stroke-linejoin="round" />
+                  </svg>
+                </button>
+                <div class="region-accordion__panel">
+                  <div class="region-accordion__inner">
+                    <span class="region-chip">Kandy &amp; Peradeniya</span>
+                    <span class="region-chip">Matale</span>
+                    <span class="region-chip">Nuwara Eliya</span>
+                    <span class="region-chip">Hill-Country Villas</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="region-accordion__item">
+                <button type="button" class="region-accordion__trigger" aria-expanded="false" data-region-trigger>
+                  <span>Galle &amp; Southern Coast</span>
+                  <svg class="region-accordion__chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                    <path d="M6 9l6 6 6-6" stroke-linecap="round" stroke-linejoin="round" />
+                  </svg>
+                </button>
+                <div class="region-accordion__panel">
+                  <div class="region-accordion__inner">
+                    <span class="region-chip">Galle &amp; Unawatuna</span>
+                    <span class="region-chip">Matara &amp; Weligama</span>
+                    <span class="region-chip">Hambantota</span>
+                    <span class="region-chip">Coastal Modern Homes</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="footer-bottom">
+            <p>&copy; <span id="footerYear">2026</span> Haus &amp; Co. All rights reserved.</p>
+            <p>Software Development Group Project (SDGP) · Sri Lanka</p>
+          </div>
+        </div>
+      </footer>
+    </div>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

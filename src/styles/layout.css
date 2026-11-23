@@ -1,0 +1,664 @@
+/* ==========================================================================
+   Haus & Co — Core Layout:
+     1. Modern Pure-White Splash Screen with Blended Luxury House Overlay
+     2. Ultra-Transparent Crystal Glass Taskbar / Navigation
+     3. Scroll-Controlled Video Hero with Pure Floating Backgroundless Text
+        & Advanced Still-to-White Aperture Merge (No Skip Button)
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   1. Modern White Splash Screen with Blended Luxury House Overlay
+   -------------------------------------------------------------------------- */
+.preloader {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background-color: #FFFFFF;
+  color: var(--ink);
+  display: grid;
+  place-items: center;
+  padding: 2rem;
+  overflow: hidden;
+}
+
+.preloader__bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  opacity: 0.22;
+  filter: saturate(1.1) brightness(1.08);
+  transform: scale(1.08);
+  animation: splashDrift 6s var(--ease-out-expo) forwards;
+  pointer-events: none;
+}
+
+@keyframes splashDrift {
+  from { transform: scale(1.1); }
+  to { transform: scale(1.0); }
+}
+
+/* Soft luminous radial white veil so the luxury house blends organically into white */
+.preloader__veil {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 68% 64% at 50% 50%, rgba(255, 255, 255, 0.72) 0%, rgba(255, 255, 255, 0.34) 55%, rgba(255, 255, 255, 0.88) 100%),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.6) 0%, rgba(255, 255, 255, 0.28) 50%, rgba(255, 255, 255, 0.78) 100%);
+  pointer-events: none;
+}
+
+.preloader__inner {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 1.15rem;
+  width: min(380px, 86vw);
+  padding: 0;
+  background: none;
+  border: none;
+  box-shadow: none;
+}
+
+.preloader__mark {
+  width: 56px;
+  height: 46px;
+}
+
+.preloader__wordmark {
+  font-family: var(--font-display);
+  font-size: clamp(2.25rem, 4vw, 2.9rem);
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  line-height: 1;
+  color: var(--ink);
+}
+
+.preloader__tagline {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 1.15rem;
+  color: var(--gold-deep);
+}
+
+.preloader__track {
+  width: 72%;
+  height: 2px;
+  background: rgba(140, 106, 18, 0.16);
+  border-radius: 999px;
+  overflow: hidden;
+  margin-top: 0.35rem;
+}
+
+.preloader__fill {
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, var(--gold-deep), var(--gold-honey));
+  transform-origin: left center;
+  transform: scaleX(0.08);
+  will-change: transform;
+}
+
+/* --------------------------------------------------------------------------
+   2. Ultra-Transparent Crystal Glass Taskbar / Navigation
+   -------------------------------------------------------------------------- */
+.site-nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 1000;
+  padding: 0.85rem var(--gutter);
+  pointer-events: none;
+}
+
+.site-nav__inner {
+  pointer-events: auto;
+  width: min(100%, var(--container-max));
+  margin-inline: auto;
+  height: 56px;
+  padding-inline: 1.4rem;
+  border-radius: var(--radius-pill);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  transition:
+    background-color 360ms var(--ease-out-power),
+    border-color 360ms var(--ease-out-power),
+    box-shadow 360ms var(--ease-out-power),
+    color 280ms ease;
+}
+
+/* Airy ultra-transparent light crystal glass taskbar from frame 0 (bright light theme) */
+.site-nav .site-nav__inner {
+  background: rgba(255, 255, 255, 0.36);
+  backdrop-filter: blur(18px) saturate(155%);
+  -webkit-backdrop-filter: blur(18px) saturate(155%);
+  border: 1px solid rgba(255, 255, 255, 0.62);
+  box-shadow:
+    0 10px 30px -18px rgba(28, 24, 16, 0.12),
+    inset 0 1px 0 rgba(255, 255, 255, 0.84);
+  color: var(--ink);
+}
+
+/* Refined transparent crystal glass over white page */
+.site-nav.is-scrolled .site-nav__inner {
+  background: rgba(255, 255, 255, 0.44);
+  backdrop-filter: blur(20px) saturate(160%);
+  -webkit-backdrop-filter: blur(20px) saturate(160%);
+  border: 1px solid rgba(199, 154, 43, 0.22);
+  box-shadow:
+    0 10px 30px -18px rgba(28, 24, 16, 0.10),
+    inset 0 1px 0 rgba(255, 255, 255, 0.78);
+  color: var(--ink);
+}
+
+.brand-lockup {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  flex-shrink: 0;
+}
+
+.brand-lockup__svg {
+  width: 29px;
+  height: 24px;
+  flex-shrink: 0;
+}
+
+.brand-lockup__text {
+  font-family: var(--font-display);
+  font-size: 1.32rem;
+  font-weight: 500;
+  letter-spacing: -0.015em;
+  color: var(--logo-gold-top);
+  line-height: 1;
+}
+
+.site-nav__links {
+  display: flex;
+  align-items: center;
+  gap: clamp(1.25rem, 2.2vw, 2.25rem);
+}
+
+.site-nav__link {
+  position: relative;
+  font-size: 0.86rem;
+  font-weight: 500;
+  padding-block: 0.3rem;
+  opacity: 0.88;
+  transition: color 180ms ease, opacity 180ms ease;
+}
+
+.site-nav__link:hover,
+.site-nav__link.is-active {
+  opacity: 1;
+  color: var(--gold-deep);
+}
+
+.site-nav__link::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: 1.5px;
+  background: var(--gold-honey);
+  transform: scaleX(0);
+  transform-origin: right center;
+  transition: transform 260ms var(--ease-out-expo);
+}
+
+.site-nav__link:hover::after,
+.site-nav__link.is-active::after {
+  transform: scaleX(1);
+  transform-origin: left center;
+}
+
+.nav-toggle {
+  display: none;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 5px;
+  border: 1px solid currentColor;
+  opacity: 0.9;
+}
+
+.nav-toggle span {
+  width: 16px;
+  height: 1.5px;
+  background: currentColor;
+  transition: transform 240ms var(--ease-out-expo);
+}
+
+.nav-toggle[aria-expanded='true'] span:nth-child(1) {
+  transform: translateY(3.25px) rotate(45deg);
+}
+
+.nav-toggle[aria-expanded='true'] span:nth-child(2) {
+  transform: translateY(-3.25px) rotate(-45deg);
+}
+
+.mobile-drawer {
+  position: fixed;
+  inset: 0;
+  z-index: 990;
+  background: rgba(20, 17, 13, 0.92);
+  backdrop-filter: blur(26px);
+  color: var(--text-on-dark);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: calc(var(--nav-height) + 2rem) var(--gutter) 2.5rem;
+  gap: 1rem;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(-10px);
+  transition: opacity 280ms var(--ease-out-power), transform 320ms var(--ease-out-expo);
+}
+
+.mobile-drawer.is-open {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateY(0);
+}
+
+.mobile-drawer__link {
+  font-family: var(--font-display);
+  font-size: clamp(1.85rem, 6.5vw, 2.5rem);
+  color: var(--text-on-dark);
+  border-bottom: 1px solid var(--glass-dark-border);
+  padding-bottom: 0.7rem;
+}
+
+@media (max-width: 880px) {
+  .site-nav__links {
+    display: none;
+  }
+
+  .nav-toggle {
+    display: inline-flex;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   3. Scroll-Controlled Video Hero — BRIGHT UNMASKED START + PURE FLOATING TEXT
+      + Still-Hold Finale + Advanced 3D Aperture Merge into Pure White Screen
+   -------------------------------------------------------------------------- */
+.hero-section {
+  position: relative;
+  width: 100%;
+  background-color: var(--bg-page);
+  z-index: 10;
+}
+
+.hero-stage {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  height: 100svh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  background-color: var(--bg-page);
+  perspective: 1400px;
+}
+
+.hero-canvas-reveal {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 52% 45% at 15% 20%, rgba(243, 230, 190, 0.48) 0%, rgba(255, 255, 255, 0) 70%),
+    radial-gradient(ellipse 46% 42% at 88% 82%, rgba(199, 154, 43, 0.14) 0%, rgba(255, 255, 255, 0) 72%),
+    var(--bg-page);
+  opacity: 0;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.hero-card {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  border-radius: 0px;
+  background-color: var(--bg-page);
+  transform-style: preserve-3d;
+  will-change: transform, border-radius;
+}
+
+.hero-card.has-elevation {
+  box-shadow: var(--shadow-hero-card);
+  border: 1px solid rgba(199, 154, 43, 0.28);
+}
+
+.hero-media-inner {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  will-change: transform;
+}
+
+.hero-poster,
+.hero-video,
+.hero-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+.hero-poster { z-index: 1; }
+.hero-video  { z-index: 2; }
+.hero-canvas { z-index: 3; display: none; }
+
+.hero-card.use-canvas .hero-video  { display: none; }
+.hero-card.use-canvas .hero-canvas { display: block; }
+
+/* Subtle, light dark mask over video — keeps sky bright while making white text crisp */
+.hero-scrim {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  background: linear-gradient(
+    180deg,
+    rgba(18, 14, 10, 0.14) 0%,
+    rgba(18, 14, 10, 0.16) 45%,
+    rgba(18, 14, 10, 0.42) 100%
+  );
+  pointer-events: none;
+}
+
+/* PURE BACKGROUNDLESS FLOATING CAPTIONS OVER VIDEO */
+.hero-captions {
+  position: absolute;
+  inset: 0;
+  z-index: 6;
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+  padding: var(--gutter);
+}
+
+.hero-caption {
+  position: absolute;
+  text-align: center;
+  opacity: 0;
+  transform: translateY(34px);
+  will-change: transform, opacity, filter;
+  max-width: 780px;
+  background: none;
+  border: none;
+  box-shadow: none;
+  padding: 0;
+}
+
+.hero-caption__kicker {
+  display: block;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: clamp(1.15rem, 1.8vw, 1.55rem);
+  color: #FFF6D6;
+  margin-bottom: 0.45rem;
+  text-shadow:
+    0 2px 12px rgba(18, 14, 10, 0.72),
+    0 6px 26px rgba(18, 14, 10, 0.45);
+}
+
+.hero-caption__title {
+  font-family: var(--font-display);
+  font-size: clamp(3rem, 6.8vw, 6.2rem);
+  font-weight: 500;
+  line-height: 0.96;
+  letter-spacing: -0.025em;
+  color: #FFFFFF;
+  text-shadow:
+    0 3px 18px rgba(18, 14, 10, 0.68),
+    0 12px 42px rgba(18, 14, 10, 0.42);
+}
+
+.hero-caption__sub {
+  margin-top: 0.85rem;
+  font-size: clamp(0.98rem, 1.25vw, 1.15rem);
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.96);
+  text-shadow:
+    0 2px 14px rgba(18, 14, 10, 0.78),
+    0 6px 28px rgba(18, 14, 10, 0.48);
+}
+
+/* PURE BACKGROUNDLESS BOTTOM-LEFT FINALE REVEAL OVER VIDEO */
+.hero-finale {
+  position: absolute;
+  left: clamp(1.5rem, 4.5vw, 3.75rem);
+  right: clamp(1.5rem, 4.5vw, 3.75rem);
+  bottom: clamp(2.25rem, 6vh, 4rem);
+  z-index: 8;
+  max-width: min(620px, calc(100% - 3rem));
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  text-align: left;
+  opacity: 0;
+  pointer-events: none;
+  will-change: transform, opacity;
+  background: none;
+  border: none;
+  padding: 0;
+}
+
+.hero-finale.is-interactive {
+  pointer-events: auto;
+}
+
+.hero-finale__brand-row {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: 0.85rem;
+  margin-bottom: 0.35rem;
+  white-space: nowrap;
+}
+
+.hero-finale__mark {
+  width: clamp(36px, 3.6vw, 48px);
+  height: auto;
+  flex-shrink: 0;
+  filter: drop-shadow(0 4px 14px rgba(14, 11, 8, 0.38));
+}
+
+.hero-finale__wordmark {
+  font-family: var(--font-display);
+  font-size: clamp(2.4rem, 5.8vw, 5.4rem);
+  font-weight: 500;
+  line-height: 0.96;
+  white-space: nowrap;
+  text-wrap: nowrap;
+  color: #FFFFFF;
+  text-shadow: 0 4px 24px rgba(14, 11, 8, 0.48);
+}
+
+.hero-finale__tagline {
+  margin-top: 0.75rem;
+  max-width: 460px;
+  font-size: clamp(0.98rem, 1.2vw, 1.12rem);
+  font-weight: 400;
+  line-height: 1.56;
+  color: #FFFFFF;
+  text-shadow: 0 2px 16px rgba(14, 11, 8, 0.52);
+}
+
+.hero-finale__actions {
+  margin-top: 1.45rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.8rem;
+}
+
+/* Whisper-Minimal Backgroundless Scroll Cue */
+.hero-scroll-cue {
+  position: absolute;
+  bottom: clamp(1.5rem, 3.4vh, 2.5rem);
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 8;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.55rem;
+  color: #FFFCED;
+  pointer-events: none;
+  text-shadow: 0 2px 14px rgba(10, 8, 6, 0.7);
+}
+
+.hero-scroll-cue__label {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 1.05rem;
+  letter-spacing: 0.04em;
+}
+
+.hero-scroll-cue__line {
+  width: 1px;
+  height: 36px;
+  background: rgba(255, 252, 237, 0.32);
+  position: relative;
+  overflow: hidden;
+}
+
+.hero-scroll-cue__pulse {
+  position: absolute;
+  top: -100%;
+  left: 0;
+  width: 100%;
+  height: 55%;
+  background: var(--logo-gold-mid);
+  animation: scrollCueDrop 1.7s var(--ease-out-expo) infinite;
+}
+
+@keyframes scrollCueDrop {
+  0% { top: -55%; opacity: 0; }
+  35% { opacity: 1; }
+  100% { top: 110%; opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .preloader {
+    display: none !important;
+  }
+
+  .hero-section {
+    background-color: var(--bg-page);
+    padding: calc(var(--nav-height) + 1rem) var(--gutter) 1.5rem;
+  }
+
+  .hero-stage {
+    height: min(80vh, 700px);
+    background-color: transparent;
+  }
+
+  .hero-canvas-reveal {
+    opacity: 1;
+  }
+
+  .hero-card {
+    border-radius: var(--radius-xl);
+    box-shadow: var(--shadow-hero-card);
+  }
+
+  .hero-captions,
+  .hero-scroll-cue {
+    display: none !important;
+  }
+
+  .hero-finale {
+    opacity: 1 !important;
+    pointer-events: auto !important;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   4. Post-Hero Pure White Gallery Canvas (#FFFFFF)
+   -------------------------------------------------------------------------- */
+.page-body {
+  position: relative;
+  background-color: var(--bg-page);
+  z-index: 5;
+}
+
+.section {
+  position: relative;
+  padding-block: var(--space-section);
+  background-color: var(--bg-page);
+  overflow-x: clip;
+}
+
+.section--bordered {
+  border-top: 1px solid var(--line-subtle);
+}
+
+.ed-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1.25rem 2.5rem;
+  margin-bottom: clamp(1.75rem, 3.2vw, 2.75rem);
+}
+
+.ed-header__left {
+  max-width: 660px;
+}
+
+.ed-header__sub {
+  margin-top: 0.7rem;
+  font-size: var(--text-base);
+  line-height: 1.62;
+  color: var(--ink-secondary);
+}
+
+.ed-carousel-controls {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+}
+
+.ed-arrow-btn {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  border: 1px solid var(--glass-border-strong);
+  background: var(--glass-bg-strong);
+  backdrop-filter: var(--glass-blur);
+  color: var(--ink);
+  display: grid;
+  place-items: center;
+  box-shadow: var(--shadow-glass);
+  transition: background-color 180ms ease, border-color 180ms ease, color 180ms ease, opacity 180ms ease;
+}
+
+.ed-arrow-btn:hover:not(:disabled) {
+  background: var(--gold-deep);
+  border-color: var(--gold-deep);
+  color: #FFFFFF;
+}
+
+.ed-arrow-btn:disabled {
+  opacity: 0.34;
+  cursor: not-allowed;
+}
