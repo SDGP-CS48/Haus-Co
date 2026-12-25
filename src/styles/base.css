@@ -18,6 +18,8 @@ html {
   -moz-osx-font-smoothing: grayscale;
   text-rendering: optimizeLegibility;
   overflow-x: clip;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
 }
 
 body {
@@ -28,6 +30,8 @@ body {
   background-color: var(--bg-page);
   overflow-x: clip;
   caret-color: var(--gold-deep);
+  scrollbar-width: none;
+  -ms-overflow-style: none;
 }
 
 body.is-loading {
@@ -40,21 +44,9 @@ body.is-loading {
 }
 
 ::-webkit-scrollbar {
-  width: 8px;
-}
-
-::-webkit-scrollbar-track {
-  background: var(--bg-page);
-}
-
-::-webkit-scrollbar-thumb {
-  background: rgba(140, 106, 18, 0.32);
-  border-radius: 999px;
-  border: 2px solid var(--bg-page);
-}
-
-::-webkit-scrollbar-thumb:hover {
-  background: var(--gold-deep);
+  display: none;
+  width: 0;
+  height: 0;
 }
 
 img,
