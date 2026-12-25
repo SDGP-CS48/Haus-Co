@@ -80,8 +80,16 @@ function createCanvasSequenceController(canvas, heroCard) {
     });
   }
 
-  async function preloadProgressive(onFirstFrameReady) {
-    await loadFrame(0);
+  async function preloadProgressive(onFirstFrameReady, onProgress) {
+    let loadedFrames = 0;
+    const trackLoad = async (index) => {
+      const res = await loadFrame(index);
+      loadedFrames += 1;
+      onProgress?.(Math.min(1, loadedFrames / CANVAS_FRAME_COUNT));
+      return res;
+    };
+
+    await trackLoad(0);
     resizeCanvas();
     drawCover(images[0]);
     onFirstFrameReady?.();
@@ -99,17 +107,20 @@ function createCanvasSequenceController(canvas, heroCard) {
       for (let i = 0; i < CANVAS_FRAME_COUNT; i += step) pushIfNew(i);
     }
     for (let i = 0; i < ordered.length; i += 6) {
-      await Promise.all(ordered.slice(i, i + 6).map(loadFrame));
+      await Promise.all(ordered.slice(i, i + 6).map(trackLoad));
     }
   }
 
+  let preloadPromise = null;
+
   return {
-    activate(onFirstFrameReady) {
-      if (active) return;
+    activate(onFirstFrameReady, onProgress) {
+      if (active) return preloadPromise || Promise.resolve();
       active = true;
       heroCard.classList.add('use-canvas');
       window.addEventListener('resize', resizeCanvas, { passive: true });
-      preloadProgressive(onFirstFrameReady);
+      preloadPromise = preloadProgressive(onFirstFrameReady, onProgress);
+      return preloadPromise;
     },
     renderProgress(progress) {
       if (!active) return;
@@ -130,6 +141,7 @@ function dismissPreloader(preloader, fillEl) {
     onComplete: () => {
       preloader.style.display = 'none';
       document.body.classList.remove('is-loading');
+      ScrollTrigger.refresh(true);
     },
   });
 
@@ -140,6 +152,77 @@ function dismissPreloader(preloader, fillEl) {
     duration: 0.78,
     ease: 'expo.inOut',
   }, 0.32);
+}
+
+function preloadAllDocumentImages(onProgress) {
+  const imgs = Array.from(document.images);
+  if (!imgs.length) {
+    onProgress?.(1);
+    return Promise.resolve();
+  }
+
+  let settled = 0;
+  const markDone = () => {
+    settled += 1;
+    onProgress?.(Math.min(1, settled / imgs.length));
+  };
+
+  return Promise.all(
+    imgs.map((img) => {
+      // Ensure lazy-loaded offscreen images actually download while splash is visible
+      if (img.loading === 'lazy') {
+        img.loading = 'eager';
+      }
+      if (img.complete && img.naturalWidth > 0) {
+        markDone();
+        return Promise.resolve();
+      }
+      return new Promise((resolve) => {
+        const finish = () => {
+          markDone();
+          resolve();
+        };
+        img.addEventListener('load', finish, { once: true });
+        img.addEventListener('error', finish, { once: true });
+      });
+    })
+  );
+}
+
+async function fetchVideoWithProgress(url, onProgress) {
+  const res = await fetch(url);
+  if (!res.ok) throw new Error(`HTTP ${res.status}`);
+
+  const totalHeader = res.headers.get('content-length');
+  const totalBytes = totalHeader ? Number(totalHeader) : 0;
+
+  if (!res.body || typeof res.body.getReader !== 'function') {
+    const blob = await res.blob();
+    onProgress?.(1);
+    return blob;
+  }
+
+  const reader = res.body.getReader();
+  const chunks = [];
+  let received = 0;
+
+  while (true) {
+    const { done, value } = await reader.read();
+    if (done) break;
+    if (value) {
+      chunks.push(value);
+      received += value.byteLength;
+      if (totalBytes > 0) {
+        onProgress?.(Math.min(0.96, received / totalBytes));
+      } else {
+        // Smooth asymptotic estimate if Content-Length header is absent
+        onProgress?.(Math.min(0.92, 1 - Math.exp(-received / 2_500_000)));
+      }
+    }
+  }
+
+  onProgress?.(0.98);
+  return new Blob(chunks, { type: 'video/mp4' });
 }
 
 export function initHeroScrub({ reducedMotion = false } = {}) {
@@ -173,7 +256,7 @@ export function initHeroScrub({ reducedMotion = false } = {}) {
     return;
   }
 
-  // Smooth luxury splash entrance + golden bar sweep
+  // Smooth luxury splash entrance + real weighted asset progress bar
   gsap.from('.preloader__inner', {
     y: 22,
     opacity: 0,
@@ -182,24 +265,46 @@ export function initHeroScrub({ reducedMotion = false } = {}) {
     ease: 'expo.out',
   });
 
-  const preloaderTween = gsap.to(preloaderFill, {
-    scaleX: 0.85,
-    duration: 1.05,
-    ease: 'power2.out',
+  const progressState = { video: 0, images: 0, shell: 0 };
+  const updatePreloaderBar = () => {
+    if (!preloaderFill) return;
+    const weighted =
+      progressState.video * 0.65 +
+      progressState.images * 0.25 +
+      progressState.shell * 0.10;
+    const scale = Math.max(0.08, Math.min(0.99, weighted));
+    gsap.to(preloaderFill, {
+      scaleX: scale,
+      duration: 0.25,
+      ease: 'power2.out',
+      overwrite: 'auto',
+    });
+  };
+  updatePreloaderBar();
+
+  const minSplashElapsed = new Promise((r) => window.setTimeout(r, 450));
+
+  const allImagesPromise = preloadAllDocumentImages((ratio) => {
+    progressState.images = ratio;
+    updatePreloaderBar();
   });
 
-  // Give visitors a brief refined glimpse of the white luxury house splash (~900ms min), capped at 1.4s
-  const minSplashElapsed = new Promise((r) => window.setTimeout(r, 850));
+  const shellReadyPromise = Promise.all([
+    document.fonts?.ready ? document.fonts.ready.catch(() => {}) : Promise.resolve(),
+    document.readyState === 'complete'
+      ? Promise.resolve()
+      : new Promise((r) => window.addEventListener('load', r, { once: true })),
+  ]).then(() => {
+    progressState.shell = 1;
+    updatePreloaderBar();
+  });
+
   let mediaReadyResolve = null;
   const mediaReadyPromise = new Promise((r) => {
     mediaReadyResolve = r;
   });
 
-  Promise.race([
-    Promise.all([minSplashElapsed, mediaReadyPromise]),
-    new Promise((r) => window.setTimeout(r, 1500)),
-  ]).then(() => {
-    preloaderTween.kill();
+  Promise.all([minSplashElapsed, mediaReadyPromise, allImagesPromise, shellReadyPromise]).then(() => {
     dismissPreloader(preloader, preloaderFill);
   });
 
@@ -213,53 +318,91 @@ export function initHeroScrub({ reducedMotion = false } = {}) {
   let slowSeekStrikes = 0;
 
   if (usingCanvasFallback) {
-    canvasController.activate(() => mediaReadyResolve?.());
+    canvasController
+      .activate(null, (ratio) => {
+        progressState.video = ratio;
+        updatePreloaderBar();
+      })
+      .then(() => {
+        progressState.video = 1;
+        updatePreloaderBar();
+        mediaReadyResolve?.();
+      });
   } else if (heroVideo) {
     const isNarrow = window.innerWidth < 768;
     const videoUrl = isNarrow ? './media/hero-mobile.mp4' : './media/hero-desktop.mp4';
 
-    const markVideoReady = () => {
-      if (heroVideo.duration && Number.isFinite(heroVideo.duration)) {
-        videoDuration = heroVideo.duration;
-      }
-      videoReady = true;
-      heroVideo.pause();
-      mediaReadyResolve?.();
-    };
+    const attachReadyVideoBlob = (blobUrl) =>
+      new Promise((resolve) => {
+        const onReady = () => {
+          if (heroVideo.duration && Number.isFinite(heroVideo.duration)) {
+            videoDuration = heroVideo.duration;
+          }
+          heroVideo.currentTime = 0;
+          heroVideo.pause();
+          videoReady = true;
+          progressState.video = 1;
+          updatePreloaderBar();
+          resolve();
+        };
 
-    heroVideo.addEventListener('loadedmetadata', markVideoReady, { once: true });
-    heroVideo.addEventListener('canplay', markVideoReady, { once: true });
-    heroVideo.addEventListener('error', () => {
-      usingCanvasFallback = true;
-      canvasController.activate(() => mediaReadyResolve?.());
-    });
+        heroVideo.addEventListener('loadeddata', onReady, { once: true });
+        heroVideo.addEventListener('canplaythrough', onReady, { once: true });
+        heroVideo.addEventListener('error', resolve, { once: true });
+        heroVideo.src = blobUrl;
+        heroVideo.load();
+      });
 
-    heroVideo.src = videoUrl;
-    heroVideo.load();
-
-    // Fetch lightweight MP4 into in-memory Blob URL for instant forward/backward scrub
-    fetch(videoUrl)
-      .then((res) => (res.ok ? res.blob() : null))
-      .then((blob) => {
-        if (!blob || usingCanvasFallback) return;
+    fetchVideoWithProgress(videoUrl, (ratio) => {
+      progressState.video = ratio;
+      updatePreloaderBar();
+    })
+      .then(async (blob) => {
         const blobUrl = URL.createObjectURL(blob);
         activeObjectUrl = blobUrl;
-        const savedTime = heroVideo.currentTime || 0;
-        heroVideo.src = blobUrl;
+        await attachReadyVideoBlob(blobUrl);
+        mediaReadyResolve?.();
+      })
+      .catch(() => {
+        // Fallback to native video element stream or 96-frame canvas sequence
         heroVideo.addEventListener(
-          'loadedmetadata',
+          'canplaythrough',
           () => {
             if (heroVideo.duration && Number.isFinite(heroVideo.duration)) {
               videoDuration = heroVideo.duration;
             }
-            heroVideo.currentTime = Math.min(savedTime, Math.max(0, videoDuration - 0.04));
-            heroVideo.pause();
             videoReady = true;
+            heroVideo.pause();
+            progressState.video = 1;
+            updatePreloaderBar();
+            mediaReadyResolve?.();
           },
           { once: true }
         );
-      })
-      .catch(() => {});
+        heroVideo.addEventListener(
+          'error',
+          () => {
+            usingCanvasFallback = true;
+            canvasController
+              .activate(null, (ratio) => {
+                progressState.video = ratio;
+                updatePreloaderBar();
+              })
+              .then(() => {
+                progressState.video = 1;
+                updatePreloaderBar();
+                mediaReadyResolve?.();
+              });
+          },
+          { once: true }
+        );
+        heroVideo.src = videoUrl;
+        heroVideo.load();
+      });
+  } else {
+    progressState.video = 1;
+    updatePreloaderBar();
+    mediaReadyResolve?.();
   }
 
   const tickMedia = () => {
